@@ -1,26 +1,267 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ─── Quiet Luxury Palette ───────────────────────────────── */
+
+  /* Alabaster & Piedra (Fondos) */
+  --color-bg:           #FAF9F6;
+  --color-bg-subtle:    #F2EFE9;
+  --color-bg-muted:     #E5E0D8;
+  
+  /* Carbón profundo (Textos) */
+  --color-text:         #161616;
+  --color-text-muted:   #737373;
+  --color-text-inverse: #FAF9F6;
+  
+  /* Acento (Negro puro para combinar con logo B/N) */
+  --color-accent:       #161616;
+  --color-accent-hover: #333333;
+  --color-accent-muted: rgba(22, 22, 22, 0.1);
+
+  /* Elementos de superficie */
+  --color-surface:      rgba(250, 249, 246, 0.85);
+  --color-border:       #E5E0D8;
+  --color-border-dark:  #C4BDB1;
+
+  /* ─── Tipografía ─────────────────────────────────────────── */
+  --font-display: var(--font-outfit), 'Outfit', 'Helvetica Neue', sans-serif;
+  --font-sans:    var(--font-outfit), 'Outfit', -apple-system, sans-serif;
+  --font-mono:    var(--font-geist-mono), 'Courier New', monospace;
+
+  /* Tipografía fluida */
+  --text-colossal: clamp(4rem, 10vw + 1rem, 11rem);
+  --text-huge: clamp(3rem, 6vw, 6rem);
+  --text-h1: clamp(2.5rem, 5vw, 4.5rem);
+  --text-h2: clamp(2rem, 3.5vw, 3.25rem);
+  --text-h3: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-body: 1.0625rem;
+  --text-micro: 0.6875rem;
+
+  /* ─── Espaciado & Contenedor ─────────────────────────────── */
+  --navbar-height: 90px;
+  --container-max: 1400px;
+  --container-pad: 3rem;
+  --section-pad: 6rem;
+
+  /* ─── Radio de Borde ─────────────────────────────────────── */
+  --radius-none: 0px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-full: 9999px;
+
+  /* ─── Transiciones sedosas ───────────────────────────────── */
+  --ease-smooth:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-slow:       cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: all 0.25s var(--ease-smooth);
+  --transition-base: all 0.5s var(--ease-smooth);
+  --transition-slow: all 1.2s var(--ease-slow);
+
+  /* ─── Sombras difusas ────────────────────────────────────── */
+  --shadow-sm:    0 4px 20px rgba(0, 0, 0, 0.03);
+  --shadow-md:    0 12px 40px rgba(0, 0, 0, 0.05);
+  --shadow-lg:    0 24px 60px rgba(0, 0, 0, 0.08);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  /* Textura extremadamente sutil */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+/* ─── Tipografía ─────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+p {
+  line-height: 1.6;
+  font-weight: 300;
+  color: var(--color-text-muted);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+/* ─── Clases Utilitarias (Quiet Luxury) ──────────────────────── */
+.micro-text {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--color-text-muted);
+}
+
+.colossal-text {
+  font-size: var(--text-colossal);
+  font-weight: 200;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+}
+
+/* ─── Layout ─────────────────────────────────────────────────── */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+  width: 100%;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: var(--navbar-height);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Scrollbar Minimalista ──────────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border-dark); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* ─── Botones Globales (Minimalistas) ────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  transition: var(--transition-base);
+  white-space: nowrap;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Negro Premium */
+.btn-primary {
+  background-color: var(--color-text);
+  color: var(--color-text-inverse);
+  border-color: var(--color-text);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: transparent;
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+/* Acento (Terracota) */
+.btn-accent {
+  background-color: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+}
+.btn-accent:hover:not(:disabled) {
+  background-color: transparent;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Contorno sutil */
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--color-border-dark);
+  color: var(--color-text);
+}
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--color-text);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-text);
+  padding: 0.5rem 1rem;
+}
+.btn-ghost:hover:not(:disabled) {
+  color: var(--color-accent);
+}
+
+/* ─── Inputs (Invisibles) ────────────────────────────────────── */
+.input {
+  width: 100%;
+  padding: 1.5rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border-dark);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 300;
+  transition: var(--transition-base);
+  border-radius: 0;
+  appearance: none;
+}
+.input:focus {
+  outline: none;
+  border-bottom-color: var(--color-text);
+}
+.input::placeholder {
+  color: var(--color-border-dark);
+}
+
+/* ─── Grid (Espacioso y elegante) ────────────────────────────── */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5rem 3rem; /* Extra air and elegance */
+}
+
+/* ─── Utilities ──────────────────────────────────────────────── */
+.magnetic-hover {
+  transition: transform 0.4s cubic-bezier(0.1, 1, 0.3, 1);
+}
+.magnetic-hover:hover {
+  transform: scale(1.05);
+}
+
+/* ─── Media Queries ──────────────────────────────────────────── */
+@media (max-width: 1440px) {
+  :root { --container-pad: 2.5rem; --section-pad: 5rem; }
+  .product-grid { gap: 4rem 2rem; }
+}
+@media (max-width: 1024px) {
+  :root { --container-pad: 2rem; --section-pad: 4rem; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem 1.5rem; }
+}
+@media (max-width: 768px) {
+  :root { --container-pad: 1.5rem; --navbar-height: 80px; --section-pad: 3rem; }
+  .product-grid { grid-template-columns: 1fr; gap: 2rem; }
 }

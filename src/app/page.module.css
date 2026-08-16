@@ -1,0 +1,134 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--navbar-height) var(--container-pad) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+}
+
+.metaInfo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6rem;
+}
+
+.metaRight {
+  text-align: right;
+}
+
+.typographyWrapper {
+  max-width: 1200px;
+}
+
+.heroTitle {
+  margin: 0 0 2rem -0.05em;
+}
+
+.italicAccent {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.bottomRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 4rem;
+  margin-top: 4rem;
+}
+
+.heroDescription {
+  font-size: 1.25rem;
+  max-width: 400px;
+  color: var(--color-text-muted);
+  font-weight: 300;
+}
+
+.featuredSection {
+  padding: var(--section-pad) 0;
+}
+
+.featuredHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 6rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 2rem;
+}
+
+.featuredLabel {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.featuredTitle {
+  font-size: var(--text-h2);
+  color: var(--color-text);
+}
+
+.viewAllLink {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.philosophySection {
+  padding: var(--section-pad) 0;
+  background-color: var(--color-text);
+  color: var(--color-text-inverse);
+}
+
+.philosophyContainer {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.philosophyLabel {
+  color: var(--color-text-muted);
+  margin-bottom: 3rem;
+  display: block;
+}
+
+.philosophyQuote {
+  font-size: var(--text-h2);
+  font-weight: 200;
+  line-height: 1.2;
+  margin-bottom: 4rem;
+}
+
+.philosophyAccent {
+  color: var(--color-accent);
+}
+
+.featuresGrid {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.featureItem {
+  text-align: left;
+}
+
+.featureNum {
+  color: var(--color-accent);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.featureTitle {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}

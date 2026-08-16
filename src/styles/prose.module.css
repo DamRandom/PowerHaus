@@ -1,0 +1,56 @@
+.page {
+  padding: 4rem 0;
+  max-width: 800px;
+}
+
+.pageTitle {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  color: var(--color-text);
+}
+
+.bodyText {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  font-size: 1.125rem;
+}
+
+.section {
+  /* wrapper if needed */
+}
+
+.sectionTitle {
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.sectionSubtitle {
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.grid2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+@media (max-width: 768px) {
+  .grid2col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.list {
+  padding-left: 1.5rem;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}

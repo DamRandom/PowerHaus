@@ -1,0 +1,88 @@
+.cardWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardLink {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background-color: var(--color-bg-subtle);
+  border-radius: var(--radius-md);
+  margin-bottom: 2rem;
+}
+
+.imageWrapper {
+  position: absolute;
+  inset: 0;
+}
+
+.floatingTag {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-full);
+}
+
+.addToCartOverlay {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 1.5rem;
+}
+
+.addToCartBtn {
+  width: 100%;
+  padding: 1rem;
+  box-shadow: var(--shadow-md);
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.infoLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.productTitle {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--color-text);
+}
+
+.productPrice {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  padding-top: 0.2rem;
+}
+
+.priceAvailable {
+  color: var(--color-text);
+}
+
+.priceUnavailable {
+  color: var(--color-text-muted);
+}

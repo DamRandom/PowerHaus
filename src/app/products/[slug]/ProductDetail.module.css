@@ -1,0 +1,27 @@
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - var(--navbar-height));
+}
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.imageSection {
+  position: sticky;
+  top: var(--navbar-height);
+  height: calc(100vh - var(--navbar-height));
+  background-color: var(--color-bg-subtle);
+  overflow: hidden;
+  border-right: 1px solid var(--color-border);
+}
+
+.infoSection {
+  padding: 5rem 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
