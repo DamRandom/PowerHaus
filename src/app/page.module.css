@@ -107,7 +107,8 @@
 }
 
 .philosophyAccent {
-  color: var(--color-accent);
+  color: var(--color-text-muted);
+  font-style: italic;
 }
 
 .featuresGrid {
@@ -122,7 +123,7 @@
 }
 
 .featureNum {
-  color: var(--color-accent);
+  color: var(--color-text-muted);
   display: block;
   margin-bottom: 0.5rem;
 }

@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import Link from 'next/link';
-import { useCart } from '@/context/CartContext';
-import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image';
-import styles from './Navbar.module.css';
+import React, { useState, useEffect, useCallback, useRef } from "react";
+import Link from "next/link";
+import { useCart } from "@/context/CartContext";
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import styles from "./Navbar.module.css";
 
 /**
  * Navbar "Quiet Luxury".
@@ -19,7 +19,7 @@ export default function Navbar() {
 
   const handleScroll = useCallback(() => {
     const currentScrollY = window.scrollY;
-    
+
     // Activate blur background after 50px
     setScrolled(currentScrollY > 50);
 
@@ -34,8 +34,8 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
   return (
@@ -52,9 +52,23 @@ export default function Navbar() {
             href="/"
             aria-label="PowerHaus"
             className={styles.brandMark}
-            style={{ display: 'flex', alignItems: 'center', position: 'relative', width: '180px', height: '180px' }}
+            style={{
+              display: "flex",
+              alignItems: "center",
+            }}
           >
-            <Image src="/logo/logo.png" alt="PowerHaus Logo" fill style={{ objectFit: 'contain', padding: '0.2rem' }} priority />
+            <Image
+              src="/logo/logo.png"
+              alt="PowerHaus Logo"
+              width={180}
+              height={180}
+              style={{
+                width: "180px",
+                height: "auto",
+                display: "block",
+              }}
+              priority
+            />
           </Link>
 
           {/* Nav links */}
