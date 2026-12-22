@@ -39,10 +39,10 @@
   --text-micro: 0.6875rem;
 
   /* ─── Espaciado & Contenedor ─────────────────────────────── */
-  --navbar-height: 90px;
+  --navbar-height: 80px;
   --container-max: 1400px;
   --container-pad: 3rem;
-  --section-pad: 6rem;
+  --section-pad: 5.5rem;
 
   /* ─── Radio de Borde ─────────────────────────────────────── */
   --radius-none: 0px;
@@ -269,11 +269,11 @@ a {
   color: var(--color-placeholder);
 }
 
-/* ─── Grid (Espacioso y elegante) ────────────────────────────── */
+/* ─── Grid E-Commerce Responsive (2 / 3 / 4 columnas) ─────────── */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5rem 3rem; /* Extra air and elegance */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem 1.75rem;
 }
 
 /* ─── Utilities ──────────────────────────────────────────────── */
@@ -286,17 +286,19 @@ a {
 
 /* ─── Media Queries ──────────────────────────────────────────── */
 @media (max-width: 1440px) {
-  :root { --container-pad: 2.5rem; --section-pad: 5rem; }
-  .product-grid { gap: 4rem 2rem; }
+  :root { --container-pad: 2.5rem; --section-pad: 4.5rem; }
+}
+@media (max-width: 1279px) {
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 1.5rem; }
 }
 @media (max-width: 1024px) {
-  :root { --container-pad: 2rem; --section-pad: 4rem; }
-  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem 1.5rem; }
+  :root { --container-pad: 1.75rem; --section-pad: 3.5rem; }
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 1.15rem; }
 }
-@media (max-width: 768px) {
-  :root { --container-pad: 1.25rem; --navbar-height: 68px; --section-pad: 2.75rem; }
-  .product-grid { grid-template-columns: 1fr; gap: 2.25rem; }
-  .btn { padding: 0.9rem 1.5rem; white-space: normal; text-align: center; }
+@media (max-width: 767px) {
+  :root { --container-pad: 1rem; --navbar-height: 64px; --section-pad: 2.5rem; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem 0.85rem; }
+  .btn { padding: 0.85rem 1.25rem; white-space: normal; text-align: center; }
 }
 
 /* ─── Preferencia de movimiento reducido ─────────────────────── */

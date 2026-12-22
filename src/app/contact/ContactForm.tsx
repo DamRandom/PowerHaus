@@ -194,7 +194,7 @@ export default function ContactForm() {
             setMessage(e.target.value);
             if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
           }}
-          placeholder="Cuéntanos en qué mueble o proyecto podemos ayudarte"
+          placeholder="Cuéntanos en qué electrodoméstico o consulta podemos ayudarte"
           rows={5}
           className="input"
           required

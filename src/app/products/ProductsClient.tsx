@@ -24,7 +24,7 @@ export default function ProductsClient({
 }: Props) {
   const router = useRouter();
   const [activeCategory, setActiveCategory] = useState<string | null>(initialCategory);
-  const { hidden: navHidden } = useScrollVisibility(12, 200);
+  const { hidden: navHidden } = useScrollVisibility(8, 220);
 
   const handleCategoryChange = (category: string | null) => {
     setActiveCategory(category);

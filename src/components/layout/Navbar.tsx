@@ -10,22 +10,21 @@ import styles from './Navbar.module.css';
 
 const NAV_LINKS = [
   { href: '/products', label: 'Catálogo' },
-  { href: '/#featured', label: 'Colección' },
+  { href: '/#featured', label: 'Destacados' },
   { href: '/contact', label: 'Contacto' },
 ];
 
 /**
- * Navbar "Quiet Luxury".
- * Flotante, translúcida y con menú móvil accesible.
+ * Navbar "Quiet Luxury" con iconos accesibles de carrito y menú,
+ * fondo marfil con opacidad real y backdrop-filter blur.
  */
 export default function Navbar() {
   const { itemCount, setIsCartOpen } = useCart();
-  const { scrolled, hidden } = useScrollVisibility(12, 200);
+  const { scrolled, hidden } = useScrollVisibility(8, 220);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
 
-  // Cerrar con Escape, bloquear scroll del body y restaurar foco
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
@@ -54,14 +53,13 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: hidden && !mobileMenuOpen ? -100 : 0 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className={`${styles.navbar} ${scrolled || mobileMenuOpen ? styles.scrolled : styles.transparent}`}
+        initial={{ y: -90 }}
+        animate={{ y: hidden && !mobileMenuOpen ? -90 : 0 }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className={`${styles.navbar} ${scrolled || mobileMenuOpen ? styles.scrolled : styles.resting}`}
       >
         <div className={`container ${styles.container}`}>
           <div className={styles.leftSection}>
-            {/* Logo */}
             <Link
               href="/"
               aria-label="PowerHaus — Inicio"
@@ -71,14 +69,13 @@ export default function Navbar() {
               <Image
                 src="/logo/logo.png"
                 alt="PowerHaus"
-                width={180}
-                height={52}
+                width={156}
+                height={45}
                 className={styles.brandLogo}
                 priority
               />
             </Link>
 
-            {/* Desktop navigation */}
             <nav aria-label="Navegación principal" className={styles.navLinks}>
               {NAV_LINKS.map((link) => (
                 <Link key={link.href} href={link.href} className={styles.navLink}>
@@ -88,7 +85,6 @@ export default function Navbar() {
             </nav>
           </div>
 
-          {/* Right: Cart & Mobile Menu Toggle */}
           <div className={styles.rightSection}>
             <button
               type="button"
@@ -98,23 +94,37 @@ export default function Navbar() {
               }}
               aria-label={
                 itemCount > 0
-                  ? `Abrir bolsa de compras, ${itemCount} ${itemCount === 1 ? 'artículo' : 'artículos'}`
-                  : 'Abrir bolsa de compras'
+                  ? `Abrir carrito de compras, ${itemCount} ${itemCount === 1 ? 'producto' : 'productos'}`
+                  : 'Abrir carrito de compras'
               }
-              className={styles.cartBtn}
+              className={styles.iconBtn}
             >
-              <span className={styles.cartLabel}>Bolsa</span>
+              <svg
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.65"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="9" cy="20" r="1.25" />
+                <circle cx="17" cy="20" r="1.25" />
+                <path d="M3 4h2.5l2.1 10.6a1.5 1.5 0 0 0 1.47 1.2h8.7a1.5 1.5 0 0 0 1.45-1.13L21 7.5H6.2" />
+              </svg>
               <AnimatePresence mode="popLayout">
                 {itemCount > 0 && (
                   <motion.span
                     key="count"
-                    initial={{ opacity: 0, scale: 0.8 }}
+                    initial={{ opacity: 0, scale: 0.7 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                    className={styles.cartCount}
+                    exit={{ opacity: 0, scale: 0.7 }}
+                    className={styles.cartBadge}
                     aria-hidden="true"
                   >
-                    ({itemCount})
+                    {itemCount}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -127,19 +137,43 @@ export default function Navbar() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
-              className={styles.mobileMenuBtn}
+              className={`${styles.iconBtn} ${styles.mobileMenuBtn}`}
             >
-              <span className={styles.menuIcon} aria-hidden="true">
-                <span className={`${styles.menuBar} ${mobileMenuOpen ? styles.menuBarTopOpen : ''}`} />
-                <span className={`${styles.menuBar} ${mobileMenuOpen ? styles.menuBarBottomOpen : ''}`} />
-              </span>
-              <span className={styles.cartLabel}>{mobileMenuOpen ? 'Cerrar' : 'Menú'}</span>
+              {mobileMenuOpen ? (
+                <svg
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="5" x2="19" y2="19" />
+                  <line x1="19" y1="5" x2="5" y2="19" />
+                </svg>
+              ) : (
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                </svg>
+              )}
             </button>
           </div>
         </div>
       </motion.header>
 
-      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
@@ -148,7 +182,7 @@ export default function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: 0.2 }}
               onClick={closeMobileMenu}
               aria-hidden="true"
               className={styles.mobileBackdrop}
@@ -157,10 +191,10 @@ export default function Navbar() {
               id="mobile-navigation-drawer"
               key="mobile-drawer"
               aria-label="Navegación móvil"
-              initial={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               className={styles.mobileDrawer}
             >
               <div className={`container ${styles.mobileDrawerInner}`}>
@@ -181,7 +215,7 @@ export default function Navbar() {
 
                 <div className={styles.mobileSecondaryLinks}>
                   <Link href="/shipping" className={styles.mobileSubLink} onClick={closeMobileMenu}>
-                    Envíos y Entregas
+                    Envíos
                   </Link>
                   <Link href="/returns" className={styles.mobileSubLink} onClick={closeMobileMenu}>
                     Devoluciones

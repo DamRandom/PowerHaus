@@ -6,14 +6,14 @@ import styles from '@/styles/prose.module.css';
 export const metadata: Metadata = {
   title: 'Garantía',
   description:
-    'Información general sobre la garantía de mobiliario y objetos para el hogar PowerHaus.',
+    'Información general sobre la garantía de electrodomésticos PowerHaus en Perú.',
   alternates: {
     canonical: '/warranty',
   },
   openGraph: {
     title: 'Garantía | PowerHaus',
     description:
-      'Información general sobre la garantía de mobiliario y objetos para el hogar PowerHaus.',
+      'Información general sobre la garantía de electrodomésticos PowerHaus en Perú.',
     url: '/warranty',
   },
 };
@@ -24,41 +24,40 @@ export default function WarrantyPage() {
       <h1 className={styles.pageTitle}>Garantía</h1>
       <div className={styles.bodyText}>
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Cobertura de mobiliario PowerHaus</h2>
+          <h2 className={styles.sectionTitle}>Cobertura de electrodomésticos</h2>
           <p>
-            Nuestras piezas de mobiliario están diseñadas para el uso residencial
-            cotidiano. Los plazos y términos legales definitivos de garantía por
-            categoría de mueble se confirmarán antes de la apertura comercial.
+            Los plazos y condiciones legales definitivas de garantía por marca y
+            categoría de electrodoméstico se confirmarán antes de la apertura
+            comercial de la tienda.
           </p>
         </section>
 
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Alcance referencial</h2>
           <ul className={styles.list}>
-            <li>Defectos estructurales de fabricación en madera, metal o ensamblaje.</li>
-            <li>Fallas de manufactura en costuras, tapizado o herrajes bajo uso normal.</li>
-            <li>Defectos de acabado detectados al momento de la recepción.</li>
+            <li>Defectos de fabricación bajo condiciones normales de uso doméstico.</li>
+            <li>Fallas técnicas cubiertas según la póliza vigente del fabricante.</li>
+            <li>Observaciones físicas detectadas al momento de la entrega.</li>
           </ul>
         </section>
 
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Exclusiones habituales</h2>
           <p>
-            La garantía no cubre desgaste natural por uso, exposición directa a
-            humedad extrema o radiación solar, golpes, manchas, modificaciones no
-            autorizadas ni variaciones propias de materiales naturales como las
-            vetas de madera o el mármol.
+            La garantía no cubre desgaste normal por uso, instalación incorrecta,
+            variaciones eléctricas sin protección adecuada, golpes, humedad
+            indebida ni intervenciones de servicio técnico no autorizado.
           </p>
         </section>
 
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Solicitar evaluación de garantía</h2>
+          <h2 className={styles.sectionTitle}>Solicitar evaluación</h2>
           <p>
             Para iniciar una evaluación, contáctanos a través de la página de{' '}
             <Link href="/contact" style={{ textDecoration: 'underline' }}>
               Contacto
             </Link>{' '}
-            adjuntando tu comprobante de compra y fotografías del inconveniente.
+            adjuntando tu comprobante de compra y el modelo del equipo.
           </p>
         </section>
       </div>

@@ -7,14 +7,14 @@ import ContactForm from './ContactForm';
 export const metadata: Metadata = {
   title: 'Contacto',
   description:
-    'Ponte en contacto con PowerHaus para consultas sobre mobiliario, medidas, acabados y entregas en Perú.',
+    'Ponte en contacto con PowerHaus para consultas sobre electrodomésticos, especificaciones técnicas y entregas en Perú.',
   alternates: {
     canonical: '/contact',
   },
   openGraph: {
     title: 'Contacto | PowerHaus',
     description:
-      'Ponte en contacto con PowerHaus para consultas sobre mobiliario, medidas, acabados y entregas en Perú.',
+      'Ponte en contacto con PowerHaus para consultas sobre electrodomésticos, especificaciones técnicas y entregas en Perú.',
     url: '/contact',
   },
 };
@@ -27,7 +27,7 @@ export default function ContactPage() {
       <div className={styles.grid2col}>
         <div className={styles.bodyText}>
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Asesoría en mobiliario</h2>
+            <h2 className={styles.sectionTitle}>Asesoría en electrodomésticos</h2>
             <p>
               ¿Tienes consultas sobre medidas, materiales, disponibilidad o
               coordinación de entrega? Escríbenos a través del formulario o por

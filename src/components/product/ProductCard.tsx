@@ -14,8 +14,8 @@ interface ProductCardProps {
 }
 
 /**
- * ProductCard minimalista "Quiet Luxury".
- * Sin elementos interactivos anidados; accesible por teclado y dispositivos táctiles.
+ * ProductCard compacta para e-commerce de electrodomésticos.
+ * Estructura jerárquica limpia sin elementos interactivos anidados.
  */
 export default function ProductCard({ product, priority = false }: ProductCardProps) {
   const { addToCart } = useCart();
@@ -23,75 +23,87 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
   const hasDiscount =
     typeof product.compareAtPrice === 'number' &&
     product.compareAtPrice > product.price;
+  const discountPercent =
+    hasDiscount && product.compareAtPrice
+      ? Math.round(
+          ((product.compareAtPrice - product.price) / product.compareAtPrice) *
+            100
+        )
+      : null;
   const mainImage = product.images[0] ?? '/products/appliances/refrigerator.svg';
+
+  const badgeText =
+    discountPercent && discountPercent >= 5
+      ? `-${discountPercent}%`
+      : product.featured
+        ? 'Exclusivo'
+        : null;
 
   return (
     <article className={styles.cardWrapper}>
-      <div className={styles.imageContainer}>
-        <Link
-          href={`/products/${product.slug}`}
-          className={styles.imageLink}
-          aria-label={`Ver ${product.name}`}
-        >
+      {/* Enlace principal a la ficha de detalle (imagen + datos comerciales) */}
+      <Link
+        href={`/products/${product.slug}`}
+        className={styles.cardLink}
+        aria-label={`Ver ${product.name}`}
+      >
+        <div className={styles.imageContainer}>
           <div className={styles.imageWrapper}>
             <Image
               src={mainImage}
               alt={product.name}
               fill
               priority={priority}
-              style={{ objectFit: 'cover' }}
-              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              style={{ objectFit: 'contain' }}
+              sizes="(max-width: 767px) 46vw, (max-width: 1279px) 31vw, 23vw"
             />
           </div>
-        </Link>
 
-        {product.featured && (
-          <span className={`micro-text ${styles.floatingTag}`}>
-            Exclusivo
-          </span>
-        )}
-
-        <div className={styles.addToCartOverlay}>
-          <button
-            type="button"
-            onClick={() => addToCart(product, 1)}
-            disabled={outOfStock}
-            className={`btn btn-primary ${styles.addToCartBtn}`}
-            aria-label={
-              outOfStock
-                ? `${product.name} agotado`
-                : `Añadir ${product.name} a la bolsa`
-            }
-          >
-            {outOfStock ? 'Agotado' : 'Añadir a la bolsa'}
-          </button>
+          {badgeText && <span className={styles.badge}>{badgeText}</span>}
         </div>
-      </div>
 
-      <Link href={`/products/${product.slug}`} className={styles.infoRow}>
-        <div className={styles.infoLeft}>
-          <span className="micro-text">{product.categoryName}</span>
+        <div className={styles.infoBody}>
+          <span className={styles.category}>{product.categoryName}</span>
+
           <h3 className={styles.productTitle}>{product.name}</h3>
-        </div>
-        <div className={styles.priceBlock}>
-          {outOfStock ? (
-            <span className={`${styles.productPrice} ${styles.priceUnavailable}`}>
-              Agotado
+
+          <div className={styles.priceBlock}>
+            <span className={styles.currentPrice}>
+              {formatCurrency(product.price)}
             </span>
-          ) : (
-            <>
-              <span className={`${styles.productPrice} ${styles.priceAvailable}`}>
-                {formatCurrency(product.price)}
+            {hasDiscount && product.compareAtPrice !== null && (
+              <span className={styles.compareAtPrice}>
+                {formatCurrency(product.compareAtPrice)}
               </span>
-              {hasDiscount && product.compareAtPrice !== null && (
-                <span className={styles.compareAtPrice}>
-                  {formatCurrency(product.compareAtPrice)}
-                </span>
-              )}
-            </>
-          )}
+            )}
+          </div>
+
+          <span
+            className={`${styles.availability} ${
+              outOfStock ? styles.availabilityOut : styles.availabilityIn
+            }`}
+          >
+            {outOfStock ? 'Agotado' : 'Disponible'}
+          </span>
         </div>
       </Link>
+
+      {/* Acción independiente de añadir al carrito (hermano del Link, sin anidamiento) */}
+      <div className={styles.actionRow}>
+        <button
+          type="button"
+          onClick={() => addToCart(product, 1)}
+          disabled={outOfStock}
+          className={styles.addBtn}
+          aria-label={
+            outOfStock
+              ? `${product.name} agotado`
+              : `Añadir ${product.name} al carrito`
+          }
+        >
+          {outOfStock ? 'Agotado' : 'Añadir al carrito'}
+        </button>
+      </div>
     </article>
   );
 }

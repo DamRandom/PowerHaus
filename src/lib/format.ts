@@ -37,14 +37,14 @@ export function formatDimensions(dimensions: ProductDimensions): string {
 }
 
 /**
- * Formatea el peso de un mueble en kilogramos.
+ * Formatea el peso de un electrodoméstico en kilogramos.
  */
 export function formatWeight(weightKg: number): string {
   return `${weightKg} kg`;
 }
 
 /**
- * Etiquetas estandarizadas en español para especificaciones de mobiliario.
+ * Etiquetas estandarizadas en español para especificaciones de electrodomésticos.
  */
 export const SPECIFICATION_LABELS: Record<string, string> = {
   material: 'Material',
