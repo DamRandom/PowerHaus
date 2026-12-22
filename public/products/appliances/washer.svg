@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#F2EFE9"/>
+  <rect x="190" y="180" width="420" height="620" rx="8" fill="#E5E0D8" stroke="#161616" stroke-width="2"/>
+  <line x1="190" y1="290" x2="610" y2="290" stroke="#161616" stroke-width="2"/>
+  <circle cx="400" cy="540" r="145" fill="#FAF9F6" stroke="#161616" stroke-width="2"/>
+  <circle cx="400" cy="540" r="108" fill="#E5E0D8" stroke="#161616" stroke-width="2"/>
+  <circle cx="400" cy="235" r="22" stroke="#161616" stroke-width="2"/>
+  <rect x="230" y="218" width="90" height="34" rx="2" stroke="#161616" stroke-width="2"/>
+  <text x="400" y="885" text-anchor="middle" fill="#595959" font-family="monospace" font-size="20" letter-spacing="4">LAVADO Y SECADO · MUESTRA</text>
+</svg>

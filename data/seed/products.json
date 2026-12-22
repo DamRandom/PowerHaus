@@ -1,0 +1,281 @@
+[
+  {
+    "id": "prod-ref-520",
+    "slug": "refrigeradora-french-door-520l",
+    "name": "Refrigeradora French Door Inverter 520 L",
+    "description": "Refrigeradora de muestra en acero cepillado mate con sistema No Frost de doble evaporador, control digital de temperatura y compresor Inverter silencioso. Datos técnicos referenciales para pruebas del backend.",
+    "brandId": "brand-nordic-pro",
+    "categoryId": "cat-refrigeracion",
+    "model": "NP-RF520-IN",
+    "sku": "PH-RF-520",
+    "price": 4690.00,
+    "compareAtPrice": 5190.00,
+    "currency": "PEN",
+    "images": ["/products/appliances/refrigerator.svg"],
+    "specifications": {
+      "Capacidad neta": "520 L (referencial)",
+      "Sistema de enfriamiento": "No Frost Dual Cooling",
+      "Voltaje": "220 V / 60 Hz (Perú)",
+      "Nivel de ruido": "38 dB",
+      "Acabado": "Acero inoxidable cepillado"
+    },
+    "dimensions": {
+      "width": 83.5,
+      "height": 178.0,
+      "depth": 73.0,
+      "unit": "cm"
+    },
+    "weight": {
+      "value": 98,
+      "unit": "kg"
+    },
+    "warranty": {
+      "months": 24,
+      "description": "Garantía referencial de 24 meses en equipo (condiciones comerciales por definir)."
+    },
+    "energyEfficiency": "A++",
+    "stock": 8,
+    "featured": true,
+    "status": "ACTIVE",
+    "createdAt": "2026-06-01T08:00:00Z",
+    "updatedAt": "2026-06-01T08:00:00Z"
+  },
+  {
+    "id": "prod-lav-110",
+    "slug": "lavaseca-carga-frontal-11kg",
+    "name": "Lavaseca Carga Frontal Inverter 11 kg",
+    "description": "Lavaseca de muestra con motor Direct Drive de bajo consumo, programas de vapor higiénico y tambor de acero inoxidable. Registro de prueba para validación de catálogo e inventario.",
+    "brandId": "brand-nordic-pro",
+    "categoryId": "cat-lavado-secado",
+    "model": "NP-LV110-DD",
+    "sku": "PH-LV-110",
+    "price": 3290.00,
+    "compareAtPrice": 3590.00,
+    "currency": "PEN",
+    "images": ["/products/appliances/washer.svg"],
+    "specifications": {
+      "Capacidad de lavado": "11 kg (referencial)",
+      "Capacidad de secado": "7 kg (referencial)",
+      "Velocidad de centrifugado": "1400 RPM",
+      "Voltaje": "220 V / 60 Hz (Perú)",
+      "Tipo de motor": "Inverter Direct Drive"
+    },
+    "dimensions": {
+      "width": 60.0,
+      "height": 85.0,
+      "depth": 61.5,
+      "unit": "cm"
+    },
+    "weight": {
+      "value": 71,
+      "unit": "kg"
+    },
+    "warranty": {
+      "months": 24,
+      "description": "Garantía referencial de 24 meses en equipo (condiciones comerciales por definir)."
+    },
+    "energyEfficiency": "A+++",
+    "stock": 12,
+    "featured": true,
+    "status": "ACTIVE",
+    "createdAt": "2026-06-02T09:00:00Z",
+    "updatedAt": "2026-06-02T09:00:00Z"
+  },
+  {
+    "id": "prod-coc-900",
+    "slug": "encimera-induccion-4-zonas",
+    "name": "Encimera de Inducción Vitrocerámica 4 Zonas",
+    "description": "Encimera empotrable de muestra con superficie vitrocerámica negra mate, control táctil deslizable, función Booster y bloqueo de seguridad infantil.",
+    "brandId": "brand-kuro-home",
+    "categoryId": "cat-cocina",
+    "model": "KH-IND-4Z",
+    "sku": "PH-CC-900",
+    "price": 2190.00,
+    "compareAtPrice": null,
+    "currency": "PEN",
+    "images": ["/products/appliances/cooktop.svg"],
+    "specifications": {
+      "Zonas de cocción": "4 zonas con puente flexible",
+      "Potencia nominal": "7.2 kW (referencial)",
+      "Voltaje": "220 V / 60 Hz (Perú)",
+      "Seguridad": "Bloqueo infantil y apagado automático"
+    },
+    "dimensions": {
+      "width": 59.0,
+      "height": 5.5,
+      "depth": 52.0,
+      "unit": "cm"
+    },
+    "weight": {
+      "value": 11.5,
+      "unit": "kg"
+    },
+    "warranty": {
+      "months": 12,
+      "description": "Garantía referencial de 12 meses (condiciones comerciales por definir)."
+    },
+    "energyEfficiency": "A+",
+    "stock": 10,
+    "featured": true,
+    "status": "ACTIVE",
+    "createdAt": "2026-06-03T10:00:00Z",
+    "updatedAt": "2026-06-03T10:00:00Z"
+  },
+  {
+    "id": "prod-caf-150",
+    "slug": "cafetera-espresso-automatica-barista",
+    "name": "Cafetera Espresso Automática con Molinillo",
+    "description": "Cafetera espresso de muestra con molinillo cónico integrado, lanza vaporizadora profesional y control PID de temperatura. Registro de prueba para pequeños electrodomésticos.",
+    "brandId": "brand-kuro-home",
+    "categoryId": "cat-pequenos-electrodomesticos",
+    "model": "KH-ESP-15B",
+    "sku": "PH-PE-150",
+    "price": 1890.00,
+    "compareAtPrice": 2090.00,
+    "currency": "PEN",
+    "images": ["/products/appliances/espresso.svg"],
+    "specifications": {
+      "Presión de bomba": "15 bar (referencial)",
+      "Capacidad de tanque": "2.0 L",
+      "Voltaje": "220 V / 60 Hz (Perú)",
+      "Material del cuerpo": "Acero inoxidable cepillado"
+    },
+    "dimensions": {
+      "width": 31.0,
+      "height": 40.5,
+      "depth": 33.0,
+      "unit": "cm"
+    },
+    "weight": {
+      "value": 10.2,
+      "unit": "kg"
+    },
+    "warranty": {
+      "months": 12,
+      "description": "Garantía referencial de 12 meses (condiciones comerciales por definir)."
+    },
+    "energyEfficiency": "A",
+    "stock": 14,
+    "featured": false,
+    "status": "ACTIVE",
+    "createdAt": "2026-06-04T11:00:00Z",
+    "updatedAt": "2026-06-04T11:00:00Z"
+  },
+  {
+    "id": "prod-tv-650",
+    "slug": "televisor-oled-4k-65-pulgadas",
+    "name": "Televisor OLED 4K Ultra HD 65\"",
+    "description": "Televisor de muestra con panel OLED 4K de 120 Hz, marco ultradelgado en aluminio oscuro y soporte para sonido envolvente. Datos referenciales de prueba.",
+    "brandId": "brand-lumina-vision",
+    "categoryId": "cat-tv-entretenimiento",
+    "model": "LV-OLED65-4K",
+    "sku": "PH-TV-650",
+    "price": 5890.00,
+    "compareAtPrice": 6490.00,
+    "currency": "PEN",
+    "images": ["/products/appliances/television.svg"],
+    "specifications": {
+      "Tamaño de pantalla": "65 pulgadas",
+      "Resolución": "3840 × 2160 (4K UHD)",
+      "Tasa de refresco": "120 Hz",
+      "Conectividad": "4× HDMI 2.1, Wi-Fi, Bluetooth"
+    },
+    "dimensions": {
+      "width": 144.8,
+      "height": 83.2,
+      "depth": 4.6,
+      "unit": "cm"
+    },
+    "weight": {
+      "value": 21.8,
+      "unit": "kg"
+    },
+    "warranty": {
+      "months": 24,
+      "description": "Garantía referencial de 24 meses (condiciones comerciales por definir)."
+    },
+    "energyEfficiency": "A",
+    "stock": 6,
+    "featured": false,
+    "status": "ACTIVE",
+    "createdAt": "2026-06-05T12:00:00Z",
+    "updatedAt": "2026-06-05T12:00:00Z"
+  },
+  {
+    "id": "prod-ac-120",
+    "slug": "aire-acondicionado-split-inverter-12000-btu",
+    "name": "Aire Acondicionado Split Inverter 12,000 BTU",
+    "description": "Equipo de climatización de muestra frío/calor con tecnología Inverter, filtro HEPA y modo silencioso nocturno.",
+    "brandId": "brand-kuro-home",
+    "categoryId": "cat-climatizacion",
+    "model": "KH-AC12-INV",
+    "sku": "PH-CL-120",
+    "price": 1790.00,
+    "compareAtPrice": null,
+    "currency": "PEN",
+    "images": ["/products/appliances/ac.svg"],
+    "specifications": {
+      "Capacidad térmica": "12,000 BTU (referencial)",
+      "Refrigerante": "R32 ecológico",
+      "Voltaje": "220 V / 60 Hz (Perú)",
+      "Modo": "Frío / Calor / Deshumedecedor"
+    },
+    "dimensions": {
+      "width": 80.5,
+      "height": 28.5,
+      "depth": 19.4,
+      "unit": "cm"
+    },
+    "weight": {
+      "value": 34,
+      "unit": "kg"
+    },
+    "warranty": {
+      "months": 12,
+      "description": "Garantía referencial de 12 meses (instalación certificada no incluida)."
+    },
+    "energyEfficiency": "A++",
+    "stock": 9,
+    "featured": false,
+    "status": "ACTIVE",
+    "createdAt": "2026-06-06T12:00:00Z",
+    "updatedAt": "2026-06-06T12:00:00Z"
+  },
+  {
+    "id": "prod-draft-999",
+    "slug": "aspiradora-robot-borrador",
+    "name": "Aspiradora Robot Borrador (Inactivo)",
+    "description": "Producto en estado DRAFT para pruebas de reglas de negocio sobre productos inactivos.",
+    "brandId": "brand-kuro-home",
+    "categoryId": "cat-limpieza",
+    "model": "KH-ROB-DRAFT",
+    "sku": "PH-LM-999",
+    "price": 1490.00,
+    "compareAtPrice": null,
+    "currency": "PEN",
+    "images": ["/products/appliances/espresso.svg"],
+    "specifications": {
+      "Autonomía": "120 min (referencial)"
+    },
+    "dimensions": {
+      "width": 35.0,
+      "height": 9.5,
+      "depth": 35.0,
+      "unit": "cm"
+    },
+    "weight": {
+      "value": 3.8,
+      "unit": "kg"
+    },
+    "warranty": {
+      "months": 12,
+      "description": "Garantía referencial."
+    },
+    "energyEfficiency": "N/A",
+    "stock": 5,
+    "featured": false,
+    "status": "DRAFT",
+    "createdAt": "2026-06-06T12:00:00Z",
+    "updatedAt": "2026-06-06T12:00:00Z"
+  }
+]

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#F2EFE9"/>
+  <rect x="120" y="340" width="560" height="190" rx="12" fill="#FAF9F6" stroke="#161616" stroke-width="2"/>
+  <line x1="150" y1="480" x2="650" y2="480" stroke="#161616" stroke-width="2"/>
+  <rect x="570" y="395" width="70" height="32" rx="4" fill="#161616"/>
+  <text x="605" y="417" text-anchor="middle" fill="#FAF9F6" font-family="monospace" font-size="16">22°</text>
+  <text x="400" y="650" text-anchor="middle" fill="#595959" font-family="monospace" font-size="20" letter-spacing="4">CLIMATIZACIÓN · MUESTRA</text>
+</svg>

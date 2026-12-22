@@ -1,85 +1,62 @@
 import React from 'react';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { STORE_CONFIG } from '@/config/store';
 import styles from '@/styles/prose.module.css';
+import ContactForm from './ContactForm';
 
 export const metadata: Metadata = {
-  title: 'Contacto | PowerHaus',
-  description: 'Ponte en contacto con PowerHaus.',
+  title: 'Contacto',
+  description:
+    'Ponte en contacto con PowerHaus para consultas sobre mobiliario, medidas, acabados y entregas en Perú.',
+  alternates: {
+    canonical: '/contact',
+  },
+  openGraph: {
+    title: 'Contacto | PowerHaus',
+    description:
+      'Ponte en contacto con PowerHaus para consultas sobre mobiliario, medidas, acabados y entregas en Perú.',
+    url: '/contact',
+  },
 };
 
 export default function ContactPage() {
   return (
     <div className={`container ${styles.page}`}>
       <h1 className={styles.pageTitle}>Contacto</h1>
-      
+
       <div className={styles.grid2col}>
         <div className={styles.bodyText}>
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Ponte en contacto</h2>
+            <h2 className={styles.sectionTitle}>Asesoría en mobiliario</h2>
             <p>
-              ¿Tienes preguntas sobre nuestros productos, necesitas ayuda con tu pedido o simplemente quieres saludarnos? 
-              Estamos aquí para ayudarte. Completa el formulario o utiliza los canales directos.
+              ¿Tienes consultas sobre medidas, materiales, disponibilidad o
+              coordinación de entrega? Escríbenos a través del formulario o por
+              nuestros canales de atención.
             </p>
           </section>
 
           <section className={styles.section}>
-            <h3 className={styles.sectionSubtitle}>Email</h3>
-            <p>soporte@powerhaus.com</p>
+            <h3 className={styles.sectionSubtitle}>Correo electrónico</h3>
+            <p>{STORE_CONFIG.contact.emailPlaceholder}</p>
           </section>
 
           <section className={styles.section}>
-            <h3 className={styles.sectionSubtitle}>Teléfono</h3>
-            <p>+1 (800) 123-4567<br/>Lunes a Viernes, 9am - 6pm EST</p>
+            <h3 className={styles.sectionSubtitle}>Teléfono / WhatsApp</h3>
+            <p>
+              {STORE_CONFIG.contact.phonePlaceholder}
+              <br />
+              {STORE_CONFIG.contact.hoursPlaceholder}
+            </p>
+          </section>
+
+          <section className={styles.section}>
+            <h3 className={styles.sectionSubtitle}>Ubicación</h3>
+            <p>{STORE_CONFIG.contact.locationPlaceholder}</p>
           </section>
         </div>
 
         <div>
-          <form 
-            aria-label="Formulario de contacto"
-            style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}
-          >
-            <div>
-              <label htmlFor="name" style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem' }}>Nombre</label>
-              <input
-                type="text"
-                id="name"
-                placeholder="Ej. Juan Pérez"
-                className="input"
-                required
-              />
-            </div>
-            
-            <div>
-              <label htmlFor="email" style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem' }}>Correo Electrónico</label>
-              <input
-                type="email"
-                id="email"
-                placeholder="ejemplo@correo.com"
-                className="input"
-                required
-              />
-            </div>
-
-            <div>
-              <label htmlFor="message" style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem' }}>Mensaje</label>
-              <textarea
-                id="message"
-                placeholder="¿En qué te podemos ayudar?"
-                rows={5}
-                className="input"
-                style={{ resize: 'vertical' }}
-                required
-              ></textarea>
-            </div>
-
-            <button
-              type="submit"
-              className="btn btn-primary"
-              style={{ alignSelf: 'flex-start', marginTop: '1rem' }}
-            >
-              Enviar Mensaje
-            </button>
-          </form>
+          <ContactForm />
         </div>
       </div>
     </div>

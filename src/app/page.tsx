@@ -5,8 +5,20 @@ import ProductCard from '@/components/product/ProductCard';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'PowerHaus | Artículos para el Hogar',
-  description: 'Mobiliario y decoración minimalista y elegante para transformar tu espacio.',
+  title: {
+    absolute: 'PowerHaus | Electrodomésticos Premium',
+  },
+  description:
+    'Electrodomésticos premium de diseño contemporáneo y alta eficiencia energética para el hogar en Perú.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'PowerHaus | Electrodomésticos Premium',
+    description:
+      'Electrodomésticos premium de diseño contemporáneo y alta eficiencia energética para el hogar en Perú.',
+    url: '/',
+  },
 };
 
 /**
@@ -38,8 +50,8 @@ export default async function HomePage() {
 
           <div className={styles.bottomRow}>
             <p className={styles.heroDescription}>
-              Mobiliario y decoración meticulosamente diseñados para aquellos que 
-              buscan el equilibrio perfecto entre estética y confort.
+              Electrodomésticos de diseño contemporáneo seleccionados para quienes
+              buscan precisión, eficiencia energética y estética atemporal.
             </p>
 
             <Link href="/products" className="btn btn-primary magnetic-hover">

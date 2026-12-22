@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#F2EFE9"/>
+  <rect x="210" y="210" width="380" height="540" rx="8" fill="#E5E0D8" stroke="#161616" stroke-width="2"/>
+  <rect x="245" y="250" width="310" height="110" rx="4" fill="#FAF9F6" stroke="#161616" stroke-width="2"/>
+  <circle cx="400" cy="305" r="28" stroke="#161616" stroke-width="2"/>
+  <rect x="290" y="420" width="220" height="230" rx="4" fill="#FAF9F6" stroke="#161616" stroke-width="2"/>
+  <rect x="345" y="545" width="110" height="80" rx="6" fill="#161616"/>
+  <text x="400" y="845" text-anchor="middle" fill="#595959" font-family="monospace" font-size="20" letter-spacing="4">ESPRESSO · MUESTRA</text>
+</svg>

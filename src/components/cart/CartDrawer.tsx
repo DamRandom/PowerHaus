@@ -1,18 +1,83 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
+import { formatCurrency } from '@/lib/format';
+import { STORE_CONFIG } from '@/config/store';
+import styles from './CartDrawer.module.css';
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
 
 /**
- * Slide-out cart drawer.
- * Activates when `isCartOpen === true` in CartContext.
+ * Panel lateral de la bolsa de compras.
+ * Implementa cierre con Escape, trampa de foco, restauración de foco y bloqueo de scroll.
  */
 export default function CartDrawer() {
-  const { isCartOpen, setIsCartOpen, items, updateQuantity, removeFromCart, cartTotal } =
-    useCart();
+  const {
+    isCartOpen,
+    setIsCartOpen,
+    items,
+    updateQuantity,
+    removeFromCart,
+    cartTotal,
+  } = useCart();
+
+  const drawerRef = useRef<HTMLElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!isCartOpen) return;
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    // Mover foco al botón de cierre al abrir
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 20);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsCartOpen(false);
+        return;
+      }
+
+      if (e.key === 'Tab' && drawerRef.current) {
+        const focusable = Array.from(
+          drawerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus();
+    };
+  }, [isCartOpen, setIsCartOpen]);
+
+  const freeThreshold = STORE_CONFIG.shipping.freeShippingThresholdPEN;
+  const remainingForFreeShipping = Math.max(0, freeThreshold - cartTotal);
 
   return (
     <AnimatePresence>
@@ -24,194 +89,153 @@ export default function CartDrawer() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             onClick={() => setIsCartOpen(false)}
             aria-hidden="true"
-            style={{
-              position: 'fixed',
-              inset: 0,
-              backgroundColor: 'rgba(255,255,255,0.75)',
-              backdropFilter: 'blur(6px)',
-              WebkitBackdropFilter: 'blur(6px)',
-              zIndex: 100,
-            }}
+            className={styles.backdrop}
           />
 
           {/* Drawer panel */}
           <motion.aside
+            ref={drawerRef}
             key="drawer"
             role="dialog"
             aria-modal="true"
-            aria-label="Shopping Bag"
+            aria-labelledby="cart-drawer-title"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'tween', duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
-            style={{
-              position: 'fixed',
-              top: 0,
-              right: 0,
-              bottom: 0,
-              width: '100%',
-              maxWidth: '460px',
-              backgroundColor: 'var(--color-bg)',
-              borderLeft: '1px solid var(--color-border)',
-              zIndex: 101,
-              display: 'flex',
-              flexDirection: 'column',
-            }}
+            transition={{ type: 'tween', duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
+            className={styles.drawer}
           >
             {/* Header */}
-            <div
-              style={{
-                padding: '2rem',
-                borderBottom: '1px solid var(--color-border)',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}
-            >
-              <h2
-                style={{
-                  fontSize: '0.75rem',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.1em',
-                  fontFamily: 'var(--font-sans)',
-                  fontWeight: 500,
-                }}
-              >
-                Shopping Bag
+            <div className={styles.header}>
+              <h2 id="cart-drawer-title" className={styles.title}>
+                Bolsa de Compras
               </h2>
               <button
+                ref={closeButtonRef}
+                type="button"
                 onClick={() => setIsCartOpen(false)}
-                className="btn btn-ghost"
-                style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}
+                className={`btn btn-ghost ${styles.closeBtn}`}
+                aria-label="Cerrar bolsa de compras"
               >
-                Close
+                Cerrar
               </button>
             </div>
 
             {/* Items list */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: '2rem' }}>
+            <div className={styles.body}>
               {items.length === 0 ? (
-                <div style={{ textAlign: 'center', paddingTop: '4rem' }}>
-                  <p style={{ color: 'var(--color-text-muted)', marginBottom: '2rem', fontSize: '0.9375rem' }}>
-                    Your bag is empty.
-                  </p>
-                  <button onClick={() => setIsCartOpen(false)} className="btn btn-outline">
-                    Explore Catalog
-                  </button>
+                <div className={styles.emptyState}>
+                  <p className={styles.emptyText}>Tu bolsa está vacía.</p>
+                  <Link
+                    href="/products"
+                    onClick={() => setIsCartOpen(false)}
+                    className="btn btn-outline"
+                  >
+                    Explorar Catálogo
+                  </Link>
                 </div>
               ) : (
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-                  {items.map((item) => (
-                    <li key={item.product.id} style={{ display: 'flex', gap: '1.5rem' }}>
-                      {/* Thumbnail */}
-                      <div
-                        style={{
-                          width: '80px',
-                          height: '100px',
-                          position: 'relative',
-                          flexShrink: 0,
-                          backgroundColor: 'var(--color-bg-subtle)',
-                        }}
-                      >
-                        <Image
-                          src={item.product.media.mainImage}
-                          alt={item.product.core.name}
-                          fill
-                          style={{ objectFit: 'cover' }}
-                          sizes="80px"
-                        />
-                      </div>
+                <ul className={styles.itemList}>
+                  {items.map((item) => {
+                    const maxStock = Math.max(0, item.product.availableStock);
+                    const atMaxStock = item.quantity >= maxStock;
+                    const thumbSrc =
+                      item.product.images[0] ?? '/products/appliances/refrigerator.svg';
 
-                      {/* Info */}
-                      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                        <div>
-                          <p style={{ fontSize: '0.9375rem', lineHeight: 1.4 }}>{item.product.core.name}</p>
-                          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem', marginTop: '0.25rem' }}>
-                            ${item.product.pricing.price.toFixed(2)}
-                          </p>
+                    return (
+                      <li key={item.product.id} className={styles.itemRow}>
+                        <div className={styles.thumb}>
+                          <Image
+                            src={thumbSrc}
+                            alt={item.product.name}
+                            fill
+                            style={{ objectFit: 'cover' }}
+                            sizes="80px"
+                          />
                         </div>
-                        {/* Qty + Remove */}
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <div
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '1rem',
-                              border: '1px solid var(--color-border)',
-                              padding: '0.25rem 0.75rem',
-                            }}
-                          >
-                            <button
-                              onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                              aria-label="Decrease quantity"
-                              style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1rem', lineHeight: 1, color: 'var(--color-text)' }}
+
+                        <div className={styles.itemInfo}>
+                          <div>
+                            <Link
+                              href={`/products/${item.product.slug}`}
+                              onClick={() => setIsCartOpen(false)}
+                              className={styles.itemName}
                             >
-                              −
-                            </button>
-                            <span style={{ fontSize: '0.875rem', minWidth: '1rem', textAlign: 'center' }}>
-                              {item.quantity}
-                            </span>
+                              {item.product.name}
+                            </Link>
+                            <p className={styles.itemPrice}>
+                              {formatCurrency(item.product.price)}
+                            </p>
+                          </div>
+
+                          <div className={styles.itemActions}>
+                            <div className={styles.qtyControl}>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateQuantity(item.product.id, item.quantity - 1)
+                                }
+                                aria-label={`Disminuir cantidad de ${item.product.name}`}
+                                className={styles.qtyBtn}
+                              >
+                                −
+                              </button>
+                              <span className={styles.qtyValue} aria-live="polite">
+                                {item.quantity}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateQuantity(item.product.id, item.quantity + 1)
+                                }
+                                disabled={atMaxStock}
+                                aria-label={`Aumentar cantidad de ${item.product.name}`}
+                                className={styles.qtyBtn}
+                              >
+                                +
+                              </button>
+                            </div>
+
                             <button
-                              onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                              aria-label="Increase quantity"
-                              style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1rem', lineHeight: 1, color: 'var(--color-text)' }}
+                              type="button"
+                              onClick={() => removeFromCart(item.product.id)}
+                              aria-label={`Eliminar ${item.product.name} de la bolsa`}
+                              className={styles.removeBtn}
                             >
-                              +
+                              Eliminar
                             </button>
                           </div>
-                          <button
-                            onClick={() => removeFromCart(item.product.id)}
-                            style={{
-                              background: 'none',
-                              border: 'none',
-                              cursor: 'pointer',
-                              fontSize: '0.75rem',
-                              textTransform: 'uppercase',
-                              letterSpacing: '0.05em',
-                              textDecoration: 'underline',
-                              color: 'var(--color-text-muted)',
-                            }}
-                          >
-                            Remove
-                          </button>
                         </div>
-                      </div>
-                    </li>
-                  ))}
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </div>
 
             {/* Footer */}
             {items.length > 0 && (
-              <div style={{ padding: '2rem', borderTop: '1px solid var(--color-border)' }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'baseline',
-                    marginBottom: '0.5rem',
-                  }}
-                >
-                  <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-text-muted)' }}>
-                    Subtotal
+              <div className={styles.footer}>
+                <div className={styles.subtotalRow}>
+                  <span className={styles.subtotalLabel}>Subtotal</span>
+                  <span className={styles.subtotalValue}>
+                    {formatCurrency(cartTotal)}
                   </span>
-                  <span style={{ fontSize: '1.25rem' }}>${cartTotal.toFixed(2)}</span>
                 </div>
-                <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginBottom: '1.5rem', textAlign: 'right' }}>
-                  {cartTotal >= 150 ? 'Free shipping activated!' : `$${(150 - cartTotal).toFixed(2)} away from free shipping.`}
+                <p className={styles.shippingNote}>
+                  {remainingForFreeShipping === 0
+                    ? 'Envío estándar referencial sin costo aplicado.'
+                    : `Te faltan ${formatCurrency(remainingForFreeShipping)} para envío referencial gratuito.`}
                 </p>
-                <Link href="/checkout" style={{ display: 'block' }}>
-                  <button
-                    className="btn btn-primary"
-                    style={{ width: '100%' }}
-                    onClick={() => setIsCartOpen(false)}
-                  >
-                    Proceed to Checkout
-                  </button>
+                <Link
+                  href="/checkout"
+                  onClick={() => setIsCartOpen(false)}
+                  className={`btn btn-primary ${styles.checkoutLink}`}
+                >
+                  Finalizar Compra
                 </Link>
               </div>
             )}

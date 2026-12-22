@@ -1,47 +1,51 @@
 // ============================================================
-// TIPOS GLOBALES DE LA TIENDA
-// Modifica estos tipos para adaptarlos a cualquier tipo de tienda.
+// TIPOS DE PRESENTACIÓN DEL STOREFRONT POWERHAUS (ELECTRODOMÉSTICOS)
 // ============================================================
 
-/** Representa un producto en la tienda, escalable para bases de datos documentales/SQL. */
+import type {
+  EnergyEfficiencyRating,
+  ProductDimensions,
+  ProductStatus,
+  ProductWarranty,
+  ProductWeight,
+} from '@/server/domain/entities/product';
+
+export type {
+  EnergyEfficiencyRating,
+  ProductDimensions,
+  ProductStatus,
+  ProductWarranty,
+  ProductWeight,
+};
+
+/** Representa un electrodoméstico enriquecido para el storefront. */
 export interface Product {
   id: string;
   slug: string;
-  status: 'ACTIVE' | 'DRAFT' | 'ARCHIVED';
+  name: string;
+  description: string;
+  brandId: string;
+  brandName: string;
+  categoryId: string;
+  categoryName: string;
+  model: string;
+  sku: string;
+  price: number;
+  compareAtPrice: number | null;
+  currency: 'PEN';
+  images: string[];
+  specifications: Record<string, string | number | boolean>;
+  dimensions: ProductDimensions;
+  weight: ProductWeight;
+  warranty: ProductWarranty;
+  energyEfficiency: EnergyEfficiencyRating;
+  stock: number;
+  availableStock: number;
+  inStock: boolean;
+  featured: boolean;
+  status: ProductStatus;
   createdAt: string;
   updatedAt: string;
-  core: {
-    name: string;
-    description: string;
-    shortDescription: string;
-  };
-  pricing: {
-    price: number;
-    compareAtPrice: number | null;
-    currency: string;
-  };
-  inventory: {
-    sku: string;
-    stock: number;
-    trackInventory: boolean;
-  };
-  media: {
-    mainImage: string;
-    gallery: string[];
-  };
-  organization: {
-    category: string;
-    tags: string[];
-  };
-  specifications: {
-    weight?: number;
-    dimensions?: { width: number; height: number; depth: number };
-    [key: string]: string | number | boolean | object | undefined;
-  };
-  seo: {
-    title: string;
-    description: string;
-  };
 }
 
 /** Representa un ítem dentro del carrito de compras. */

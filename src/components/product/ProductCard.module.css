@@ -4,12 +4,6 @@
   flex-direction: column;
 }
 
-.cardLink {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
 .imageContainer {
   position: relative;
   width: 100%;
@@ -17,18 +11,31 @@
   overflow: hidden;
   background-color: var(--color-bg-subtle);
   border-radius: var(--radius-md);
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.imageLink {
+  display: block;
+  position: absolute;
+  inset: 0;
 }
 
 .imageWrapper {
   position: absolute;
   inset: 0;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardWrapper:hover .imageWrapper {
+  transform: scale(1.06);
 }
 
 .floatingTag {
   position: absolute;
-  top: 1.5rem;
-  left: 1.5rem;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 2;
+  pointer-events: none;
   color: var(--color-text);
   background-color: var(--color-bg);
   backdrop-filter: blur(8px);
@@ -39,17 +46,36 @@
 
 .addToCartOverlay {
   position: absolute;
-  bottom: 1.5rem;
+  bottom: 1.25rem;
   left: 0;
-  width: 100%;
+  right: 0;
+  z-index: 2;
   display: flex;
   justify-content: center;
-  padding: 0 1.5rem;
+  padding: 0 1.25rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardWrapper:hover .addToCartOverlay,
+.cardWrapper:focus-within .addToCartOverlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* En dispositivos táctiles (sin hover), mantener el botón visible y accesible */
+@media (hover: none), (max-width: 768px) {
+  .addToCartOverlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .addToCartBtn {
   width: 100%;
-  padding: 1rem;
+  padding: 0.9rem 1.25rem;
   box-shadow: var(--shadow-md);
 }
 
@@ -63,7 +89,8 @@
 .infoLeft {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  min-width: 0;
 }
 
 .productTitle {
@@ -73,10 +100,29 @@
   color: var(--color-text);
 }
 
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 0.15rem;
+}
+
 .productPrice {
   font-family: var(--font-mono);
   font-size: 0.875rem;
   padding-top: 0.2rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.compareAtPrice {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .priceAvailable {

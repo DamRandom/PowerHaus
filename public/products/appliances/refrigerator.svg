@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#F2EFE9"/>
+  <rect x="210" y="140" width="380" height="720" rx="8" fill="#E5E0D8" stroke="#161616" stroke-width="2"/>
+  <line x1="400" y1="140" x2="400" y2="590" stroke="#161616" stroke-width="2"/>
+  <line x1="210" y1="590" x2="590" y2="590" stroke="#161616" stroke-width="2"/>
+  <line x1="382" y1="300" x2="382" y2="510" stroke="#161616" stroke-width="3"/>
+  <line x1="418" y1="300" x2="418" y2="510" stroke="#161616" stroke-width="3"/>
+  <line x1="310" y1="622" x2="490" y2="622" stroke="#161616" stroke-width="3"/>
+  <text x="400" y="925" text-anchor="middle" fill="#595959" font-family="monospace" font-size="20" letter-spacing="4">REFRIGERACIÓN · MUESTRA</text>
+</svg>

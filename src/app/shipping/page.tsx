@@ -1,10 +1,22 @@
 import React from 'react';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { STORE_CONFIG } from '@/config/store';
+import { formatCurrency } from '@/lib/format';
 import styles from '@/styles/prose.module.css';
 
 export const metadata: Metadata = {
-  title: 'Envíos y Entregas | PowerHaus',
-  description: 'Información sobre envíos y entregas de PowerHaus.',
+  title: 'Envíos y Entregas',
+  description:
+    'Información referencial sobre despacho, entrega y coordinación de mobiliario PowerHaus en Perú.',
+  alternates: {
+    canonical: '/shipping',
+  },
+  openGraph: {
+    title: 'Envíos y Entregas | PowerHaus',
+    description:
+      'Información referencial sobre despacho, entrega y coordinación de mobiliario PowerHaus en Perú.',
+    url: '/shipping',
+  },
 };
 
 export default function ShippingPage() {
@@ -13,24 +25,38 @@ export default function ShippingPage() {
       <h1 className={styles.pageTitle}>Envíos y Entregas</h1>
       <div className={styles.bodyText}>
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Opciones de Envío</h2>
+          <h2 className={styles.sectionTitle}>Despacho de mobiliario en Perú</h2>
           <p>
-            Ofrecemos diversas opciones de envío para adaptarnos a tus necesidades. Desde envíos estándar gratuitos
-            hasta opciones de entrega express para aquellos que necesitan su equipamiento con urgencia.
+            Cada pieza de mobiliario requiere embalaje y transporte especializado.
+            Las tarifas y plazos definitivos por distrito (Lima Metropolitana,
+            Callao y envíos a provincias) se confirmarán al habilitar la cobertura
+            logística comercial.
           </p>
           <ul className={styles.list}>
-            <li><strong>Estándar (3-5 días hábiles):</strong> Gratuito en pedidos superiores a $150.</li>
-            <li><strong>Express (1-2 días hábiles):</strong> $15.00 a nivel nacional.</li>
-            <li><strong>Same-Day Delivery:</strong> Disponible en ciertas áreas metropolitanas por $25.00.</li>
+            <li>
+              <strong>Tarifa estándar referencial (placeholder):</strong>{' '}
+              {formatCurrency(STORE_CONFIG.shipping.standardShippingFeePEN)} en
+              pedidos menores a{' '}
+              {formatCurrency(STORE_CONFIG.shipping.freeShippingThresholdPEN)}.
+            </li>
+            <li>
+              <strong>Umbral referencial sin costo (placeholder):</strong>{' '}
+              Pedidos desde{' '}
+              {formatCurrency(STORE_CONFIG.shipping.freeShippingThresholdPEN)}.
+            </li>
+            <li>
+              <strong>Coordinación de entrega:</strong> Antes del despacho se
+              verifican accesos, piso, ascensor y ventana horaria de recepción.
+            </li>
           </ul>
         </section>
 
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Seguimiento de tu pedido</h2>
+          <h2 className={styles.sectionTitle}>Recomendaciones previas a la entrega</h2>
           <p>
-            Una vez que tu pedido haya sido procesado y enviado, recibirás un correo electrónico de confirmación con
-            un número de seguimiento. Podrás usar este número en nuestra plataforma o en el sitio del transportista para
-            conocer el estado de tu entrega en tiempo real.
+            Te recomendamos verificar las dimensiones publicadas en la ficha de
+            cada mueble frente a puertas, pasadizos, escaleras y ascensores de
+            tu inmueble antes de confirmar tu compra.
           </p>
         </section>
       </div>

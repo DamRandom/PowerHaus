@@ -4,12 +4,13 @@
   margin-top: auto;
   position: relative;
   overflow: hidden;
+  border-top: 1px solid var(--color-border);
 }
 
 .footerLink {
   font-family: var(--font-sans);
   color: var(--color-text-muted);
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 300;
   transition: var(--transition-fast);
   display: inline-block;
@@ -21,57 +22,42 @@
   transform: translateX(4px);
 }
 
-.footerLegalLink {
+.footerLegalText {
   font-family: var(--font-mono);
   color: var(--color-text-muted);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  transition: var(--transition-fast);
-}
-
-.footerLegalLink:hover {
-  color: var(--color-text);
-}
-
-.separator {
-  width: 100%;
-  height: 1px;
-  background: var(--color-border);
-  margin-bottom: 6rem;
+  letter-spacing: 0.08em;
 }
 
 .topGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 6rem;
-  margin-bottom: 8rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 4rem 6rem;
+  margin-bottom: 5rem;
 }
 
 .brandBlock {
   grid-column: 1 / -1;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 }
 
-.brandTitle {
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 8vw, 8rem);
-  font-weight: 100;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
-  color: var(--color-text);
-  margin-left: -0.05em;
+.brandLogo {
+  width: 140px;
+  height: auto;
+  display: block;
 }
 
 .brandDescription {
-  margin-top: 2rem;
-  max-width: 300px;
-  line-height: 1.8;
+  margin-top: 1.5rem;
+  max-width: 380px;
+  line-height: 1.75;
+  color: var(--color-text-muted);
 }
 
 .sectionLabel {
   display: block;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
   color: var(--color-text);
 }
 
@@ -79,18 +65,54 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .bottomBar {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 2rem;
+  gap: 1.25rem 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
 }
 
-.legalLinks {
-  display: flex;
-  gap: 3rem;
+@media (max-width: 768px) {
+  .footer {
+    padding: 2.75rem 0 2.25rem;
+  }
+  .topGrid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    margin-bottom: 2rem;
+  }
+  .brandBlock {
+    margin-bottom: 0.25rem;
+  }
+  .brandDescription {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .sectionLabel {
+    margin-bottom: 0.85rem;
+  }
+  .linkList {
+    gap: 0.65rem;
+  }
+  .footerLink {
+    font-size: 0.95rem;
+    padding: 0.15rem 0;
+  }
+  .bottomBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+  }
+  .footerLegalText {
+    font-size: 0.6875rem;
+    line-height: 1.5;
+  }
 }

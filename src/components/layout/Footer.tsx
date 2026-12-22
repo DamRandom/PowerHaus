@@ -12,24 +12,19 @@ export default async function Footer() {
       <div className="container">
         <div className={styles.topGrid}>
           <div className={styles.brandBlock}>
-            <Link href="/" aria-label="PowerHaus">
+            <Link href="/" aria-label="PowerHaus — Inicio">
               <Image
                 src="/logo/logo.png"
-                alt="PowerHaus Logo"
-                width={220}
-                height={220}
-                style={{
-                  width: '140px',
-                  height: 'auto',
-                  display: 'block',
-                }}
-                priority
+                alt="PowerHaus"
+                width={140}
+                height={40}
+                className={styles.brandLogo}
               />
             </Link>
 
-            <p className={styles.brandText}>
-              Diseño contemporáneo, materiales excepcionales y piezas creadas
-              para transformar espacios en experiencias.
+            <p className={styles.brandDescription}>
+              Mobiliario contemporáneo, materiales nobles y piezas diseñadas
+              para transformar tu hogar en espacios atemporales.
             </p>
           </div>
 
@@ -60,17 +55,17 @@ export default async function Footer() {
 
           <div>
             <span className={`micro-text ${styles.sectionLabel}`}>
-              02 // Soporte
+              02 // Atención al Cliente
             </span>
 
             <ul className={styles.linkList}>
               {[
-                { label: 'Envíos', href: '/shipping' },
+                { label: 'Envíos y Entregas', href: '/shipping' },
                 { label: 'Devoluciones', href: '/returns' },
                 { label: 'Garantía', href: '/warranty' },
                 { label: 'Contacto', href: '/contact' },
               ].map((item) => (
-                <li key={item.label}>
+                <li key={item.href}>
                   <Link href={item.href} className={styles.footerLink}>
                     {item.label}
                   </Link>
@@ -81,17 +76,13 @@ export default async function Footer() {
         </div>
 
         <div className={styles.bottomBar}>
-          <p className={styles.footerLegalLink}>
-            © {new Date().getFullYear()} PowerHaus Studio.
+          <p className={styles.footerLegalText}>
+            © {new Date().getFullYear()} PowerHaus — Perú.
           </p>
 
-          <div className={styles.legalLinks}>
-            {['Privacy', 'Terms', 'Cookies'].map((item) => (
-              <Link key={item} href="#" className={styles.footerLegalLink}>
-                {item}
-              </Link>
-            ))}
-          </div>
+          <p className={styles.footerLegalText}>
+            Políticas legales y Libro de Reclamaciones en preparación para lanzamiento.
+          </p>
         </div>
       </div>
     </footer>

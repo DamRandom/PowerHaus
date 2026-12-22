@@ -1,155 +1,110 @@
 'use client';
 
-import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { Product } from '@/types';
 import ProductCard from '@/components/product/ProductCard';
+import { useScrollVisibility } from '@/hooks/useScrollDirection';
+import styles from './ProductsClient.module.css';
 
 interface Props {
   products: Product[];
   categories: string[];
+  initialCategory?: string | null;
 }
 
 /**
  * Componente cliente para el catálogo de productos.
- * Gestiona el estado de filtrado por categoría.
+ * Gestiona el estado de filtrado por categoría sincronizado con la URL.
  */
-export default function ProductsClient({ products, categories }: Props) {
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [navHidden, setNavHidden] = useState(false);
-  const lastScrollY = useRef(0);
+export default function ProductsClient({
+  products,
+  categories,
+  initialCategory = null,
+}: Props) {
+  const router = useRouter();
+  const [activeCategory, setActiveCategory] = useState<string | null>(initialCategory);
+  const { hidden: navHidden } = useScrollVisibility(12, 200);
 
-  const handleScroll = useCallback(() => {
-    const currentScrollY = window.scrollY;
-    if (currentScrollY > lastScrollY.current && currentScrollY > 200) {
-      setNavHidden(true);
-    } else {
-      setNavHidden(false);
-    }
-    lastScrollY.current = currentScrollY;
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [handleScroll]);
+  const handleCategoryChange = (category: string | null) => {
+    setActiveCategory(category);
+    const targetUrl = category
+      ? `/products?category=${encodeURIComponent(category)}`
+      : '/products';
+    router.replace(targetUrl, { scroll: false });
+  };
 
   const filtered = useMemo(() => {
     if (!activeCategory) return products;
-    return products.filter((p) => p.organization.category === activeCategory);
+    return products.filter((p) => p.categoryName === activeCategory);
   }, [products, activeCategory]);
 
   return (
     <div>
       {/* Page header */}
-      <div
-        style={{
-          padding: '5rem 0 4rem',
-          textAlign: 'center',
-          borderBottom: '1px solid var(--color-border)',
-          backgroundColor: 'var(--color-bg-subtle)',
-        }}
-      >
+      <div className={styles.header}>
         <div className="container">
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', marginBottom: '1rem' }}>
-            Catálogo.
-          </h1>
-          <p
-            style={{
-              fontFamily: 'var(--font-serif)',
-              fontStyle: 'italic',
-              fontSize: '1.0625rem',
-              color: 'var(--color-text-muted)',
-              maxWidth: '500px',
-              margin: '0 auto',
-            }}
-          >
-            Nuestra colección completa de artículos para el hogar.
+          <h1 className={styles.title}>Catálogo.</h1>
+          <p className={styles.subtitle}>
+            Nuestra colección de electrodomésticos premium para el hogar.
           </p>
         </div>
       </div>
 
       {/* Filter bar */}
       <div
-        style={{
-          borderBottom: '1px solid var(--color-border)',
-          position: 'sticky',
-          top: navHidden ? '0px' : 'var(--navbar-height)',
-          backgroundColor: 'var(--color-bg)',
-          zIndex: 10,
-          transition: 'top 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
-        }}
+        className={styles.filterBar}
+        style={{ top: navHidden ? '0px' : 'var(--navbar-height)' }}
       >
         <div
-          className="container"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0',
-            overflowX: 'auto',
-            scrollbarWidth: 'none',
-          }}
+          className={`container ${styles.filterInner}`}
+          role="group"
+          aria-label="Filtrar por categoría"
         >
-          {/* "Todos" button */}
           <FilterButton
             label="Todos"
             count={products.length}
             active={activeCategory === null}
-            onClick={() => setActiveCategory(null)}
+            onClick={() => handleCategoryChange(null)}
           />
-          {/* Category buttons */}
           {categories.map((cat) => (
             <FilterButton
               key={cat}
               label={cat}
-              count={products.filter((p) => p.organization.category === cat).length}
+              count={products.filter((p) => p.categoryName === cat).length}
               active={activeCategory === cat}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => handleCategoryChange(cat)}
             />
           ))}
 
-          <span
-            style={{
-              marginLeft: 'auto',
-              fontSize: '0.75rem',
-              color: 'var(--color-text-muted)',
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
-              whiteSpace: 'nowrap',
-              paddingRight: '1rem',
-            }}
-          >
-            {filtered.length} artículo{filtered.length !== 1 ? 's' : ''}
+          <span className={styles.countLabel} aria-live="polite">
+            {filtered.length} {filtered.length === 1 ? 'artículo' : 'artículos'}
           </span>
         </div>
       </div>
 
       {/* Product Grid */}
       {filtered.length > 0 ? (
-        <div className="container" style={{ padding: '4rem var(--container-pad) 8rem' }}>
+        <div className={`container ${styles.gridWrapper}`}>
           <div className="product-grid">
-            {filtered.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {filtered.map((product, index) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                priority={index === 0}
+              />
             ))}
           </div>
         </div>
       ) : (
-        <div
-          style={{
-            padding: '8rem 0',
-            textAlign: 'center',
-            color: 'var(--color-text-muted)',
-          }}
-        >
-          <p style={{ fontSize: '1rem' }}>
-            No hay productos en esta categoría.
-          </p>
+        <div className={styles.emptyState}>
+          <p>No hay productos disponibles en esta categoría.</p>
         </div>
       )}
     </div>
   );
 }
 
-// ─── Sub-component ──────────────────────────────────────────────
 interface FilterButtonProps {
   label: string;
   count: number;
@@ -160,32 +115,13 @@ interface FilterButtonProps {
 function FilterButton({ label, count, active, onClick }: FilterButtonProps) {
   return (
     <button
+      type="button"
       onClick={onClick}
-      style={{
-        background: 'none',
-        border: 'none',
-        borderBottom: active ? '2px solid var(--color-text)' : '2px solid transparent',
-        padding: '1.25rem 1.5rem',
-        fontSize: '0.8rem',
-        textTransform: 'uppercase',
-        letterSpacing: '0.06em',
-        cursor: 'pointer',
-        whiteSpace: 'nowrap',
-        color: active ? 'var(--color-text)' : 'var(--color-text-muted)',
-        transition: 'all 0.2s ease',
-        marginBottom: '-1px', // Overlap border-bottom of parent
-      }}
+      aria-pressed={active}
+      className={`${styles.filterBtn} ${active ? styles.filterBtnActive : ''}`}
     >
       {label}
-      <span
-        style={{
-          marginLeft: '0.5rem',
-          fontSize: '0.65rem',
-          color: active ? 'var(--color-accent)' : 'var(--color-text-muted)',
-        }}
-      >
-        ({count})
-      </span>
+      <span className={styles.filterCount}>({count})</span>
     </button>
   );
 }

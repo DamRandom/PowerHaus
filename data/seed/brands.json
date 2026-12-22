@@ -1,0 +1,32 @@
+[
+  {
+    "id": "brand-nordic-pro",
+    "slug": "nordic-pro",
+    "name": "Nordic Pro (Muestra)",
+    "description": "Marca de prueba para línea blanca de diseño minimalista y alta eficiencia energética.",
+    "country": "Europa",
+    "isActive": true,
+    "createdAt": "2026-06-01T08:00:00Z",
+    "updatedAt": "2026-06-01T08:00:00Z"
+  },
+  {
+    "id": "brand-kuro-home",
+    "slug": "kuro-home",
+    "name": "Kuro Home (Muestra)",
+    "description": "Marca de prueba para cocina empotrable, pequeños electrodomésticos y climatización.",
+    "country": "Asia",
+    "isActive": true,
+    "createdAt": "2026-06-01T08:00:00Z",
+    "updatedAt": "2026-06-01T08:00:00Z"
+  },
+  {
+    "id": "brand-lumina-vision",
+    "slug": "lumina-vision",
+    "name": "Lumina Vision (Muestra)",
+    "description": "Marca de prueba para televisores 4K y entretenimiento doméstico.",
+    "country": "Corea del Sur",
+    "isActive": true,
+    "createdAt": "2026-06-01T08:00:00Z",
+    "updatedAt": "2026-06-01T08:00:00Z"
+  }
+]

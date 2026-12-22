@@ -5,6 +5,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/types';
 import { useCart } from '@/context/CartContext';
+import {
+  formatCurrency,
+  formatDimensions,
+  formatWeight,
+} from '@/lib/format';
+import { STORE_CONFIG } from '@/config/store';
 import Spinner from '@/components/ui/Spinner';
 import styles from './ProductDetail.module.css';
 
@@ -13,8 +19,8 @@ interface Props {
 }
 
 /**
- * Componente cliente para el detalle del producto.
- * Gestiona la cantidad seleccionada y la acción de añadir al carrito.
+ * Componente cliente para el detalle de electrodomésticos.
+ * Muestra atributos técnicos, eficiencia energética, dimensiones y stock real.
  */
 export default function ProductDetailClient({ product }: Props) {
   const { addToCart } = useCart();
@@ -22,200 +28,150 @@ export default function ProductDetailClient({ product }: Props) {
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
 
-  const outOfStock = product.inventory.stock === 0;
+  const outOfStock = !product.inStock || product.availableStock <= 0;
+  const maxQuantity = Math.max(1, product.availableStock);
+  const hasDiscount =
+    typeof product.compareAtPrice === 'number' &&
+    product.compareAtPrice > product.price;
+  const mainImage = product.images[0] ?? '/products/appliances/refrigerator.svg';
 
   const handleAddToCart = async () => {
     if (adding || outOfStock) return;
     setAdding(true);
-    await new Promise((r) => setTimeout(r, 400)); // Simulate micro-latency
+    await new Promise((r) => setTimeout(r, 200));
     addToCart(product, quantity);
     setAdding(false);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
 
+  const specRows: { label: string; value: string }[] = [
+    { label: 'Marca', value: product.brandName },
+    { label: 'Modelo', value: product.model },
+    { label: 'Código (SKU)', value: product.sku },
+    { label: 'Eficiencia energética', value: product.energyEfficiency },
+    { label: 'Dimensiones', value: formatDimensions(product.dimensions) },
+    { label: 'Peso aproximado', value: formatWeight(product.weight.value) },
+    { label: 'Garantía', value: `${product.warranty.months} meses` },
+  ];
+
+  for (const [key, val] of Object.entries(product.specifications)) {
+    specRows.push({ label: key, value: String(val) });
+  }
+
   return (
     <div className={styles.container}>
-      {/* ── Left: Image ────────────────────────────────────── */}
       <div className={styles.imageSection}>
         <Image
-          src={product.media.mainImage}
-          alt={product.core.name}
+          src={mainImage}
+          alt={product.name}
           fill
           style={{ objectFit: 'cover', objectPosition: 'center' }}
           priority
-          sizes="50vw"
+          sizes="(max-width: 768px) 100vw, 50vw"
         />
       </div>
 
-      {/* ── Right: Info ─────────────────────────────────────── */}
       <div className={styles.infoSection}>
-        {/* Back link */}
-        <Link
-          href="/products"
-          style={{
-            fontSize: '0.75rem',
-            textTransform: 'uppercase',
-            letterSpacing: '0.1em',
-            color: 'var(--color-text-muted)',
-            marginBottom: '3rem',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.4rem',
-          }}
-        >
-          ← Volver al Archivo
+        <Link href="/products" className={styles.backLink}>
+          ← Volver al Catálogo
         </Link>
 
-        {/* Category */}
-        <span
-          style={{
-            fontSize: '0.65rem',
-            textTransform: 'uppercase',
-            letterSpacing: '0.15em',
-            color: 'var(--color-accent)',
-            marginBottom: '1rem',
-          }}
-        >
-          {product.organization.category}
-        </span>
+        <span className={styles.category}>{product.categoryName}</span>
 
-        {/* Name */}
-        <h1
-          style={{
-            fontSize: 'clamp(1.75rem, 3vw, 2.75rem)',
-            lineHeight: 1.15,
-            marginBottom: '1.25rem',
-          }}
-        >
-          {product.core.name}
-        </h1>
+        <h1 className={styles.title}>{product.name}</h1>
 
-        {/* Price */}
-        <p
-          style={{
-            fontSize: '1.375rem',
-            color: outOfStock ? 'var(--color-text-muted)' : 'var(--color-text)',
-            marginBottom: '2.5rem',
-            fontVariantNumeric: 'tabular-nums',
-          }}
-        >
-          {outOfStock ? 'Agotado' : `$${product.pricing.price.toFixed(2)}`}
-        </p>
+        <div className={styles.priceRow}>
+          <p className={outOfStock ? styles.priceMuted : styles.price}>
+            {outOfStock ? 'Agotado' : formatCurrency(product.price)}
+          </p>
+          {!outOfStock && hasDiscount && product.compareAtPrice !== null && (
+            <p className={styles.compareAtPrice}>
+              {formatCurrency(product.compareAtPrice)}
+            </p>
+          )}
+        </div>
 
-        {/* Description */}
-        <p
-          style={{
-            fontSize: '1rem',
-            color: 'var(--color-text-muted)',
-            lineHeight: 1.8,
-            marginBottom: '3rem',
-            maxWidth: '480px',
-          }}
-        >
-          {product.core.description}
-        </p>
+        <p className={styles.description}>{product.description}</p>
 
-        {/* Attributes (if any) */}
-        {product.specifications && Object.keys(product.specifications).length > 0 && (
-          <div
-            style={{
-              borderTop: '1px solid var(--color-border)',
-              borderBottom: '1px solid var(--color-border)',
-              padding: '1.5rem 0',
-              marginBottom: '2.5rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.75rem',
-            }}
-          >
-            {Object.entries(product.specifications).map(([key, val]) => {
-              if (key === 'dimensions' || typeof val === 'object') return null; // Simplified for MVP
-              return (
-                <div key={key} style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.8125rem', color: 'var(--color-text-muted)', textTransform: 'capitalize' }}>
-                    {key}
-                  </span>
-                  <span style={{ fontSize: '0.8125rem' }}>{String(val)}</span>
-                </div>
-              );
-            })}
-          </div>
-        )}
+        <dl className={styles.specsList} aria-label="Especificaciones técnicas">
+          {specRows.map((row) => (
+            <div key={row.label} className={styles.specRow}>
+              <dt className={styles.specLabel}>{row.label}</dt>
+              <dd className={styles.specValue}>{row.value}</dd>
+            </div>
+          ))}
+        </dl>
 
-        {/* Quantity selector */}
         {!outOfStock && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-            <label style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-text-muted)' }}>
+          <div className={styles.quantityRow}>
+            <span id="pdp-qty-label" className={styles.quantityLabel}>
               Cantidad
-            </label>
+            </span>
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '1rem',
-                border: '1px solid var(--color-border)',
-                padding: '0.5rem 1rem',
-              }}
+              className={styles.quantityControl}
+              role="group"
+              aria-labelledby="pdp-qty-label"
             >
               <button
+                type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                aria-label="Disminuir"
-                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.125rem', lineHeight: 1, color: 'var(--color-text)' }}
+                disabled={quantity <= 1}
+                aria-label="Disminuir cantidad"
+                className={styles.qtyBtn}
               >
                 −
               </button>
-              <span style={{ fontSize: '0.9375rem', minWidth: '1.5rem', textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>
+              <span className={styles.qtyValue} aria-live="polite">
                 {quantity}
               </span>
               <button
-                onClick={() => setQuantity((q) => Math.min(product.inventory.stock, q + 1))}
-                aria-label="Aumentar"
-                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.125rem', lineHeight: 1, color: 'var(--color-text)' }}
+                type="button"
+                onClick={() => setQuantity((q) => Math.min(maxQuantity, q + 1))}
+                disabled={quantity >= maxQuantity}
+                aria-label="Aumentar cantidad"
+                className={styles.qtyBtn}
               >
                 +
               </button>
             </div>
-            <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-              {product.inventory.stock} disponibles
+            <span className={styles.stockNote}>
+              {product.availableStock} disponibles
             </span>
           </div>
         )}
 
-        {/* Add to cart */}
         <button
+          type="button"
           onClick={handleAddToCart}
           disabled={adding || outOfStock}
-          className="btn btn-primary"
-          style={{ width: '100%', maxWidth: '400px', justifyContent: 'center', gap: '0.75rem' }}
+          className={`btn btn-primary ${styles.addBtn}`}
         >
           {adding ? (
-            <><Spinner size={16} color="currentColor" /> Añadiendo...</>
+            <>
+              <Spinner size={16} color="currentColor" /> Añadiendo...
+            </>
           ) : added ? (
-            '✓ Añadido'
+            '✓ Añadido a la bolsa'
           ) : outOfStock ? (
             'Sin Stock'
           ) : (
-            `Añadir al Carrito — $${(product.pricing.price * quantity).toFixed(2)}`
+            `Añadir a la Bolsa — ${formatCurrency(product.price * quantity)}`
           )}
         </button>
 
-        <div
-          style={{
-            marginTop: '3rem',
-            paddingTop: '2rem',
-            borderTop: '1px solid var(--color-border)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '0.75rem',
-          }}
-        >
+        <div className={styles.policyLinks}>
           {[
-            { text: 'Envío gratuito en pedidos superiores a $150', href: '/shipping' },
-            { text: '2 años de garantía limitada', href: '/warranty' },
-            { text: 'Devoluciones en 30 días', href: '/returns' },
+            {
+              text: `Envío estándar referencial sin costo desde ${formatCurrency(
+                STORE_CONFIG.shipping.freeShippingThresholdPEN
+              )}`,
+              href: '/shipping',
+            },
+            { text: 'Garantía por defectos de fabricación', href: '/warranty' },
+            { text: 'Política de cambios y devoluciones', href: '/returns' },
           ].map((item) => (
-            <Link key={item.text} href={item.href} style={{ fontSize: '0.8125rem', color: 'var(--color-text-muted)', textDecoration: 'underline' }}>
+            <Link key={item.href} href={item.href} className={styles.policyLink}>
               — {item.text}
             </Link>
           ))}

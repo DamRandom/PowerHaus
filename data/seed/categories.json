@@ -1,0 +1,90 @@
+[
+  {
+    "id": "cat-refrigeracion",
+    "slug": "refrigeracion",
+    "name": "Refrigeración",
+    "description": "Refrigeradoras, congeladoras y cavas de vino de alto rendimiento.",
+    "parentId": null,
+    "sortOrder": 1,
+    "isActive": true,
+    "createdAt": "2026-06-01T08:00:00Z",
+    "updatedAt": "2026-06-01T08:00:00Z"
+  },
+  {
+    "id": "cat-refrigeradoras-nofrost",
+    "slug": "refrigeradoras-no-frost",
+    "name": "Refrigeradoras No Frost",
+    "description": "Refrigeradoras con tecnología de enfriamiento sin escarcha.",
+    "parentId": "cat-refrigeracion",
+    "sortOrder": 11,
+    "isActive": true,
+    "createdAt": "2026-06-01T08:00:00Z",
+    "updatedAt": "2026-06-01T08:00:00Z"
+  },
+  {
+    "id": "cat-lavado-secado",
+    "slug": "lavado-y-secado",
+    "name": "Lavado y secado",
+    "description": "Lavadoras, secadoras y lavasecas de carga frontal e inverter.",
+    "parentId": null,
+    "sortOrder": 2,
+    "isActive": true,
+    "createdAt": "2026-06-01T08:00:00Z",
+    "updatedAt": "2026-06-01T08:00:00Z"
+  },
+  {
+    "id": "cat-cocina",
+    "slug": "cocina",
+    "name": "Cocina",
+    "description": "Cocinas, hornos empotrables, encimeras de inducción y campanas extractoras.",
+    "parentId": null,
+    "sortOrder": 3,
+    "isActive": true,
+    "createdAt": "2026-06-01T08:00:00Z",
+    "updatedAt": "2026-06-01T08:00:00Z"
+  },
+  {
+    "id": "cat-pequenos-electrodomesticos",
+    "slug": "pequenos-electrodomesticos",
+    "name": "Pequeños electrodomésticos",
+    "description": "Cafeteras espresso, licuadoras de alta potencia, batidoras y procesadores.",
+    "parentId": null,
+    "sortOrder": 4,
+    "isActive": true,
+    "createdAt": "2026-06-01T08:00:00Z",
+    "updatedAt": "2026-06-01T08:00:00Z"
+  },
+  {
+    "id": "cat-limpieza",
+    "slug": "limpieza",
+    "name": "Limpieza",
+    "description": "Aspiradoras inalámbricas, robots de limpieza y purificadores.",
+    "parentId": null,
+    "sortOrder": 5,
+    "isActive": true,
+    "createdAt": "2026-06-01T08:00:00Z",
+    "updatedAt": "2026-06-01T08:00:00Z"
+  },
+  {
+    "id": "cat-tv-entretenimiento",
+    "slug": "televisores-y-entretenimiento",
+    "name": "Televisores y entretenimiento",
+    "description": "Televisores OLED/QLED 4K y sistemas de sonido para el hogar.",
+    "parentId": null,
+    "sortOrder": 6,
+    "isActive": true,
+    "createdAt": "2026-06-01T08:00:00Z",
+    "updatedAt": "2026-06-01T08:00:00Z"
+  },
+  {
+    "id": "cat-climatizacion",
+    "slug": "climatizacion",
+    "name": "Climatización",
+    "description": "Aires acondicionados inverter, purificadores y deshumedecedores.",
+    "parentId": null,
+    "sortOrder": 7,
+    "isActive": true,
+    "createdAt": "2026-06-01T08:00:00Z",
+    "updatedAt": "2026-06-01T08:00:00Z"
+  }
+]

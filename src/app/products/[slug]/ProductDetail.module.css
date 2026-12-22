@@ -4,12 +4,6 @@
   min-height: calc(100vh - var(--navbar-height));
 }
 
-@media (max-width: 768px) {
-  .container {
-    grid-template-columns: 1fr;
-  }
-}
-
 .imageSection {
   position: sticky;
   top: var(--navbar-height);
@@ -23,5 +17,213 @@
   padding: 5rem 5rem 4rem;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+}
+
+.backLink {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  margin-bottom: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+}
+
+.backLink:hover {
+  color: var(--color-text);
+}
+
+.category {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.price {
+  font-size: 1.375rem;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.priceMuted {
+  font-size: 1.375rem;
+  color: var(--color-text-muted);
+}
+
+.compareAtPrice {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.description {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  max-width: 520px;
+}
+
+.specsList {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.5rem 0;
+  margin-bottom: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.specRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+}
+
+.specLabel {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.specValue {
+  font-size: 0.875rem;
+  color: var(--color-text);
+  text-align: right;
+}
+
+.quantityRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.quantityLabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.quantityControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--color-border);
+  padding: 0.35rem 0.75rem;
+}
+
+.qtyBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.125rem;
+  line-height: 1;
+  color: var(--color-text);
+  min-width: 32px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qtyBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.qtyValue {
+  font-size: 0.9375rem;
+  min-width: 1.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.stockNote {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.addBtn {
+  width: 100%;
+  max-width: 420px;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.policyLinks {
+  margin-top: 2.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.policyLink {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.policyLink:hover {
+  color: var(--color-text);
+}
+
+@media (max-width: 1024px) {
+  .infoSection {
+    padding: 3.5rem 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .imageSection {
+    position: relative;
+    top: 0;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 75vh;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .infoSection {
+    padding: 2.25rem var(--container-pad) 4rem;
+  }
+
+  .backLink {
+    margin-bottom: 1.75rem;
+  }
+
+  .addBtn {
+    max-width: 100%;
+  }
 }

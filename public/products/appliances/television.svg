@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#F2EFE9"/>
+  <rect x="110" y="280" width="580" height="350" rx="6" fill="#161616"/>
+  <rect x="128" y="298" width="544" height="314" fill="#2A2A2A"/>
+  <line x1="400" y1="630" x2="400" y2="690" stroke="#161616" stroke-width="10"/>
+  <line x1="290" y1="690" x2="510" y2="690" stroke="#161616" stroke-width="8"/>
+  <text x="400" y="800" text-anchor="middle" fill="#595959" font-family="monospace" font-size="20" letter-spacing="4">TELEVISOR OLED 4K · MUESTRA</text>
+</svg>

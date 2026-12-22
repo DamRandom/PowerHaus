@@ -1,10 +1,21 @@
 import React from 'react';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import styles from '@/styles/prose.module.css';
 
 export const metadata: Metadata = {
-  title: 'Garantía | PowerHaus',
-  description: 'Información sobre la garantía de los productos PowerHaus.',
+  title: 'Garantía',
+  description:
+    'Información general sobre la garantía de mobiliario y objetos para el hogar PowerHaus.',
+  alternates: {
+    canonical: '/warranty',
+  },
+  openGraph: {
+    title: 'Garantía | PowerHaus',
+    description:
+      'Información general sobre la garantía de mobiliario y objetos para el hogar PowerHaus.',
+    url: '/warranty',
+  },
 };
 
 export default function WarrantyPage() {
@@ -13,36 +24,41 @@ export default function WarrantyPage() {
       <h1 className={styles.pageTitle}>Garantía</h1>
       <div className={styles.bodyText}>
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Garantía PowerHaus</h2>
+          <h2 className={styles.sectionTitle}>Cobertura de mobiliario PowerHaus</h2>
           <p>
-            Construimos equipamiento de precisión hecho para durar. Todos nuestros productos PowerHaus vienen
-            con una garantía limitada de 2 años contra defectos de fabricación y materiales desde la fecha 
-            de compra original.
+            Nuestras piezas de mobiliario están diseñadas para el uso residencial
+            cotidiano. Los plazos y términos legales definitivos de garantía por
+            categoría de mueble se confirmarán antes de la apertura comercial.
           </p>
         </section>
 
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>¿Qué cubre esta garantía?</h2>
+          <h2 className={styles.sectionTitle}>Alcance referencial</h2>
           <ul className={styles.list}>
-            <li>Defectos en los materiales utilizados para fabricar el producto.</li>
-            <li>Defectos de mano de obra bajo condiciones normales de uso.</li>
-            <li>Roturas de componentes internos no relacionadas con mal uso o caídas severas.</li>
+            <li>Defectos estructurales de fabricación en madera, metal o ensamblaje.</li>
+            <li>Fallas de manufactura en costuras, tapizado o herrajes bajo uso normal.</li>
+            <li>Defectos de acabado detectados al momento de la recepción.</li>
           </ul>
         </section>
 
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>¿Qué NO cubre?</h2>
+          <h2 className={styles.sectionTitle}>Exclusiones habituales</h2>
           <p>
-            Nuestra garantía no cubre el desgaste normal, daños causados por mal uso, accidentes, negligencia, 
-            o modificaciones no autorizadas al producto. Tampoco cubre daños cosméticos como rasguños y abolladuras.
+            La garantía no cubre desgaste natural por uso, exposición directa a
+            humedad extrema o radiación solar, golpes, manchas, modificaciones no
+            autorizadas ni variaciones propias de materiales naturales como las
+            vetas de madera o el mármol.
           </p>
         </section>
 
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Hacer un reclamo</h2>
+          <h2 className={styles.sectionTitle}>Solicitar evaluación de garantía</h2>
           <p>
-            Si crees que tu producto tiene un defecto cubierto por esta garantía, por favor contacta a nuestro 
-            equipo de soporte a través de la página de contacto con tu comprobante de compra y fotos del problema.
+            Para iniciar una evaluación, contáctanos a través de la página de{' '}
+            <Link href="/contact" style={{ textDecoration: 'underline' }}>
+              Contacto
+            </Link>{' '}
+            adjuntando tu comprobante de compra y fotografías del inconveniente.
           </p>
         </section>
       </div>

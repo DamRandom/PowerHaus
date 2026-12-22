@@ -1,0 +1,135 @@
+[
+  {
+    "productId": "prod-ref-520",
+    "sku": "PH-RF-520",
+    "stock": 8,
+    "reserved": 0,
+    "updatedAt": "2026-06-01T08:00:00Z",
+    "movements": [
+      {
+        "id": "mov-init-ref-520",
+        "productId": "prod-ref-520",
+        "type": "INITIAL",
+        "quantityDelta": 8,
+        "previousStock": 0,
+        "newStock": 8,
+        "reason": "Carga inicial de inventario semilla",
+        "createdAt": "2026-06-01T08:00:00Z"
+      }
+    ]
+  },
+  {
+    "productId": "prod-lav-110",
+    "sku": "PH-LV-110",
+    "stock": 12,
+    "reserved": 0,
+    "updatedAt": "2026-06-02T09:00:00Z",
+    "movements": [
+      {
+        "id": "mov-init-lav-110",
+        "productId": "prod-lav-110",
+        "type": "INITIAL",
+        "quantityDelta": 12,
+        "previousStock": 0,
+        "newStock": 12,
+        "reason": "Carga inicial de inventario semilla",
+        "createdAt": "2026-06-02T09:00:00Z"
+      }
+    ]
+  },
+  {
+    "productId": "prod-coc-900",
+    "sku": "PH-CC-900",
+    "stock": 10,
+    "reserved": 0,
+    "updatedAt": "2026-06-03T10:00:00Z",
+    "movements": [
+      {
+        "id": "mov-init-coc-900",
+        "productId": "prod-coc-900",
+        "type": "INITIAL",
+        "quantityDelta": 10,
+        "previousStock": 0,
+        "newStock": 10,
+        "reason": "Carga inicial de inventario semilla",
+        "createdAt": "2026-06-03T10:00:00Z"
+      }
+    ]
+  },
+  {
+    "productId": "prod-caf-150",
+    "sku": "PH-PE-150",
+    "stock": 14,
+    "reserved": 0,
+    "updatedAt": "2026-06-04T11:00:00Z",
+    "movements": [
+      {
+        "id": "mov-init-caf-150",
+        "productId": "prod-caf-150",
+        "type": "INITIAL",
+        "quantityDelta": 14,
+        "previousStock": 0,
+        "newStock": 14,
+        "reason": "Carga inicial de inventario semilla",
+        "createdAt": "2026-06-04T11:00:00Z"
+      }
+    ]
+  },
+  {
+    "productId": "prod-tv-650",
+    "sku": "PH-TV-650",
+    "stock": 6,
+    "reserved": 0,
+    "updatedAt": "2026-06-05T12:00:00Z",
+    "movements": [
+      {
+        "id": "mov-init-tv-650",
+        "productId": "prod-tv-650",
+        "type": "INITIAL",
+        "quantityDelta": 6,
+        "previousStock": 0,
+        "newStock": 6,
+        "reason": "Carga inicial de inventario semilla",
+        "createdAt": "2026-06-05T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "productId": "prod-ac-120",
+    "sku": "PH-CL-120",
+    "stock": 9,
+    "reserved": 0,
+    "updatedAt": "2026-06-06T12:00:00Z",
+    "movements": [
+      {
+        "id": "mov-init-ac-120",
+        "productId": "prod-ac-120",
+        "type": "INITIAL",
+        "quantityDelta": 9,
+        "previousStock": 0,
+        "newStock": 9,
+        "reason": "Carga inicial de inventario semilla",
+        "createdAt": "2026-06-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "productId": "prod-draft-999",
+    "sku": "PH-LM-999",
+    "stock": 5,
+    "reserved": 0,
+    "updatedAt": "2026-06-06T12:00:00Z",
+    "movements": [
+      {
+        "id": "mov-init-draft-999",
+        "productId": "prod-draft-999",
+        "type": "INITIAL",
+        "quantityDelta": 5,
+        "previousStock": 0,
+        "newStock": 5,
+        "reason": "Carga inicial de inventario semilla",
+        "createdAt": "2026-06-06T12:00:00Z"
+      }
+    ]
+  }
+]

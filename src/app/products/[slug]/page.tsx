@@ -1,35 +1,51 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getAllProducts, getProductBySlug } from '@/data/products';
+import { ProductService } from '@/services/productService';
 import ProductDetailClient from './ProductDetailClient';
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
-/** Genera rutas estáticas para todos los productos en tiempo de build. */
+/** Genera rutas estáticas para todos los productos activos en tiempo de build. */
 export async function generateStaticParams() {
-  return getAllProducts().map((p) => ({ slug: p.slug }));
+  const products = await ProductService.getAllProducts();
+  return products.map((p) => ({ slug: p.slug }));
 }
 
 /** Genera metadata dinámica por producto. */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await ProductService.getProductBySlug(slug);
   if (!product) return { title: 'Producto no encontrado' };
+
+  const title = product.name;
+  const description = product.description;
+  const mainImage = product.images[0] ?? '/products/appliances/refrigerator.svg';
+
   return {
-    title: product.seo.title || product.core.name,
-    description: product.seo.description || product.core.description,
+    title,
+    description,
+    alternates: {
+      canonical: `/products/${product.slug}`,
+    },
+    openGraph: {
+      title: `${title} | PowerHaus`,
+      description,
+      url: `/products/${product.slug}`,
+      images: [
+        {
+          url: mainImage,
+          alt: product.name,
+        },
+      ],
+    },
   };
 }
 
-/**
- * Página de detalle de producto.
- * Server Component — renderiza el producto encontrado o redirige a 404.
- */
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await ProductService.getProductBySlug(slug);
 
   if (!product) notFound();
 
