@@ -1,7 +1,16 @@
 import { Product } from '@/types';
-import { CatalogProduct } from '@/server/application/services/CatalogService';
+import {
+  CatalogProduct,
+  ListProductsParams,
+} from '@/server/application/services/CatalogService';
 import { getBackendServices } from '@/server/container';
 import { NotFoundError } from '@/server/domain/errors';
+
+export interface CatalogFilterOption {
+  id: string;
+  slug: string;
+  name: string;
+}
 
 function toStorefrontProduct(p: CatalogProduct): Product {
   return {
@@ -45,6 +54,18 @@ export const ProductService = {
     return list.map(toStorefrontProduct);
   },
 
+  async queryCatalog(params?: ListProductsParams): Promise<Product[]> {
+    const { catalogService } = getBackendServices();
+    const list = await catalogService.listProducts(params);
+    return list.map(toStorefrontProduct);
+  },
+
+  async getBestSellers(limit = 6): Promise<Product[]> {
+    const { catalogService } = getBackendServices();
+    const list = await catalogService.getBestSellers(limit);
+    return list.map(toStorefrontProduct);
+  },
+
   async getFeaturedProducts(): Promise<Product[]> {
     const { catalogService } = getBackendServices();
     const list = await catalogService.listProducts({ featured: true });
@@ -62,15 +83,17 @@ export const ProductService = {
     }
   },
 
-  async getProductsByCategory(category: string): Promise<Product[]> {
-    const { catalogService } = getBackendServices();
-    const list = await catalogService.listProducts({ category });
-    return list.map(toStorefrontProduct);
-  },
-
-  async getAllCategories(): Promise<string[]> {
+  async getCatalogCategories(): Promise<CatalogFilterOption[]> {
     const { catalogService } = getBackendServices();
     const categories = await catalogService.listCategories(true);
-    return categories.filter((c) => c.parentId === null).map((c) => c.name);
+    return categories
+      .filter((c) => c.parentId === null)
+      .map((c) => ({ id: c.id, slug: c.slug, name: c.name }));
+  },
+
+  async getCatalogBrands(): Promise<CatalogFilterOption[]> {
+    const { catalogService } = getBackendServices();
+    const brands = await catalogService.listBrands(true);
+    return brands.map((b) => ({ id: b.id, slug: b.slug, name: b.name }));
   },
 };

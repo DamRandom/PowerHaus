@@ -16,7 +16,10 @@ function isProductArray(data: unknown): data is Product[] {
         typeof (item as Product).slug === 'string' &&
         typeof (item as Product).sku === 'string' &&
         typeof (item as Product).price === 'number' &&
-        (item as Product).currency === 'PEN'
+        (item as Product).currency === 'PEN' &&
+        typeof (item as Product).salesCount === 'number' &&
+        Number.isInteger((item as Product).salesCount) &&
+        (item as Product).salesCount >= 0
     )
   );
 }

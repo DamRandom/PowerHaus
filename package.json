@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "tsc -p tsconfig.test.json && node --require ./tests/register-alias.cjs --test .test-dist/tests/repositories.test.js .test-dist/tests/catalog-inventory.test.js .test-dist/tests/customers-orders.test.js .test-dist/tests/api.test.js"
+    "test": "tsc -p tsconfig.test.json && node --require ./tests/register-alias.cjs --test .test-dist/tests/repositories.test.js .test-dist/tests/catalog-inventory.test.js .test-dist/tests/customers-orders.test.js .test-dist/tests/api.test.js .test-dist/tests/catalog-bestsellers.test.js"
   },
   "dependencies": {
     "framer-motion": "^12.5.0",

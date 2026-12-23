@@ -1,103 +1,512 @@
+.page {
+  padding-bottom: 4.5rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Cabecera compacta ─────────────────────────────────────── */
 .header {
-  padding: 5rem 0 4rem;
-  text-align: center;
+  padding: 2.5rem 0 1.75rem;
   border-bottom: 1px solid var(--color-border);
   background-color: var(--color-bg-subtle);
 }
 
+.headerInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+
 .title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  margin-bottom: 1rem;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 300;
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
 }
 
 .subtitle {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.0625rem;
+  font-size: 0.975rem;
   color: var(--color-text-muted);
-  max-width: 500px;
-  margin: 0 auto;
+  max-width: 560px;
 }
 
-.filterBar {
+.resultCount {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* ── Controles (búsqueda, orden, filtros) ──────────────────── */
+.controlsSection {
+  padding: 1.25rem 0;
   border-bottom: 1px solid var(--color-border);
-  position: sticky;
   background-color: var(--color-bg);
-  z-index: 10;
-  transition: top 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.filterInner {
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.searchForm {
   display: flex;
   align-items: center;
-  gap: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex: 1 1 280px;
+  max-width: 480px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg);
+  padding: 0.2rem 0.25rem 0.2rem 0.9rem;
+  gap: 0.25rem;
 }
 
-.filterInner::-webkit-scrollbar {
-  display: none;
-}
-
-.filterBtn {
-  background: none;
+.searchInput {
+  flex: 1;
+  min-width: 0;
   border: none;
-  border-bottom: 2px solid transparent;
-  padding: 1.15rem 1.25rem;
-  font-size: 0.8rem;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  padding: 0.45rem 0;
+}
+
+.searchInput:focus {
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--color-placeholder);
+}
+
+.searchClearBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.searchSubmitBtn {
+  background-color: var(--color-text);
+  color: var(--color-text-inverse);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   cursor: pointer;
   white-space: nowrap;
-  color: var(--color-text-muted);
-  transition: color 0.2s ease, border-color 0.2s ease;
-  margin-bottom: -1px;
-  min-height: 48px;
 }
 
-.filterBtn:hover {
+.toolbarActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.mobileFilterBtn {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  min-height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-dark);
+  background-color: var(--color-bg);
   color: var(--color-text);
-}
-
-.filterBtnActive {
-  border-bottom-color: var(--color-text);
-  color: var(--color-text);
-}
-
-.filterCount {
-  margin-left: 0.45rem;
+  font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: inherit;
-}
-
-.countLabel {
-  margin-left: auto;
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-  padding-left: 1rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
 }
 
-.gridWrapper {
-  padding: 4rem var(--container-pad) 7rem;
+.filterBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-text);
+  color: var(--color-text-inverse);
+  font-size: 0.625rem;
+}
+
+.sortWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sortLabel,
+.filterLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.select {
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  padding: 0.48rem 0.7rem;
+  min-height: 38px;
+  cursor: pointer;
+}
+
+/* ── Filtros inline en escritorio ──────────────────────────── */
+.desktopFilters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.filterGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.priceForm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.priceInput {
+  width: 82px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 0.45rem 0.5rem;
+  min-height: 38px;
+}
+
+.priceDash {
+  color: var(--color-text-muted);
+}
+
+.priceApplyBtn {
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.45rem 0.65rem;
+  min-height: 38px;
+  cursor: pointer;
+}
+
+.priceApplyBtn:hover {
+  border-color: var(--color-text);
+}
+
+.checkboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-text);
+  cursor: pointer;
+}
+
+.clearAllBtn {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.clearAllBtn:hover {
+  color: var(--color-text);
+}
+
+/* ── Chips de filtros activos ──────────────────────────────── */
+.activeChips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.chip {
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-full);
+  padding: 0.3rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.clearInlineLink {
+  background: transparent;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.3rem 0.25rem;
+}
+
+/* ── Resultados y estados vacíos ───────────────────────────── */
+.resultsSection {
+  padding-top: 2rem;
+  transition: opacity 0.2s ease;
+}
+
+.resultsPending {
+  opacity: 0.6;
 }
 
 .emptyState {
-  padding: 6rem var(--container-pad);
+  padding: 4.5rem 1rem;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.emptyTitle {
+  font-size: 1.45rem;
+  color: var(--color-text);
+}
+
+.emptyText {
+  color: var(--color-text-muted);
+  max-width: 420px;
+}
+
+/* ── Drawer móvil de filtros ───────────────────────────────── */
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(22, 22, 22, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 100;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 360px;
+  background-color: var(--color-bg);
+  border-left: 1px solid var(--color-border);
+  z-index: 101;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawerHeader {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawerTitle {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+}
+
+.drawerCloseBtn {
+  background: transparent;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+  cursor: pointer;
+  min-height: 40px;
+  padding: 0 0.25rem;
+}
+
+.drawerForm {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.drawerBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.drawerField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.drawerLabel {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--color-text-muted);
 }
 
-@media (max-width: 768px) {
+.drawerSelect,
+.drawerPriceInput {
+  width: 100%;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  padding: 0.65rem 0.75rem;
+  min-height: 44px;
+}
+
+.drawerPriceRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.drawerCheckbox {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  cursor: pointer;
+  padding-top: 0.25rem;
+}
+
+.drawerFooter {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* ── Breakpoints ───────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .desktopFilters {
+    display: none;
+  }
+  .mobileFilterBtn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 767px) {
   .header {
-    padding: 3rem 0 2.5rem;
+    padding: 1.5rem 0 1.25rem;
   }
-  .filterBtn {
-    padding: 1rem 0.9rem;
+  .subtitle {
+    font-size: 0.875rem;
   }
-  .gridWrapper {
-    padding: 2.5rem var(--container-pad) 5rem;
+  .controlsSection {
+    padding: 0.9rem 0;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+  .searchForm {
+    max-width: 100%;
+    flex: 1 1 auto;
+  }
+  .toolbarActions {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .sortWrap {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .sortLabel {
+    display: none;
+  }
+  .select {
+    font-size: 0.8125rem;
+    max-width: 210px;
+  }
+  .resultsSection {
+    padding-top: 1.35rem;
   }
 }

@@ -235,3 +235,43 @@ export function validateOrderStatus(status: unknown): OrderStatus {
   }
   return status as OrderStatus;
 }
+
+export type CatalogSortOption =
+  | 'relevance'
+  | 'best-sellers'
+  | 'price-asc'
+  | 'price-desc'
+  | 'name-asc';
+
+export const VALID_CATALOG_SORTS: readonly CatalogSortOption[] = [
+  'relevance',
+  'best-sellers',
+  'price-asc',
+  'price-desc',
+  'name-asc',
+];
+
+export function validateSalesCount(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
+    throw new ValidationError(
+      'El campo "salesCount" debe ser un número entero mayor o igual a 0.',
+      { salesCount: 'Debe ser un entero no negativo.' }
+    );
+  }
+  return value;
+}
+
+export function parseCatalogSort(value: string | null | undefined): CatalogSortOption {
+  if (!value) return 'relevance';
+  if (VALID_CATALOG_SORTS.includes(value as CatalogSortOption)) {
+    return value as CatalogSortOption;
+  }
+  return 'relevance';
+}
+
+export function parseOptionalPrice(value: string | null | undefined): number | undefined {
+  if (!value || !value.trim()) return undefined;
+  const num = Number(value);
+  if (!Number.isFinite(num) || num < 0) return undefined;
+  return num;
+}

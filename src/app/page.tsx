@@ -28,7 +28,7 @@ const BRAND_ATTRIBUTES = [
 ] as const;
 
 export default async function HomePage() {
-  const featured = await ProductService.getFeaturedProducts();
+  const bestSellers = await ProductService.getBestSellers(6);
 
   return (
     <>
@@ -63,15 +63,15 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── Featured Products ─────────────────────────────────── */}
+      {/* ── Best Sellers ──────────────────────────────────────── */}
       <section id="featured" className={styles.featuredSection}>
         <div className="container">
           <div className={styles.featuredHeader}>
             <div>
               <span className={`micro-text ${styles.featuredLabel}`}>
-                Selección destacada
+                Los más elegidos
               </span>
-              <h2 className={styles.featuredTitle}>Electrodomésticos</h2>
+              <h2 className={styles.featuredTitle}>Más vendidos</h2>
             </div>
 
             <Link href="/products" className={`micro-text ${styles.viewAllLink}`}>
@@ -80,7 +80,7 @@ export default async function HomePage() {
           </div>
 
           <div className="product-grid">
-            {featured.map((product, index) => (
+            {bestSellers.map((product, index) => (
               <ProductCard
                 key={product.id}
                 product={product}

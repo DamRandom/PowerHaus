@@ -46,6 +46,8 @@ export interface Product {
   energyEfficiency: EnergyEfficiencyRating;
   /** Referencia de stock inicial/snapshot; la fuente operativa es InventoryRecord. */
   stock: number;
+  /** Cantidad histórica simulada de unidades vendidas para clasificación (entero >= 0). */
+  salesCount: number;
   featured?: boolean;
   status: ProductStatus;
   createdAt: string;
