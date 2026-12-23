@@ -19,26 +19,30 @@ export async function parseJsonBody(request: NextRequest): Promise<unknown> {
 }
 
 /**
- * Guardia temporal de privacidad (Fase 2, previa a autenticación real en Fase 3):
- * Exige que el solicitante proporcione el correo electrónico del propietario del
- * recurso mediante query `?email=` o cabecera `x-customer-email` para evitar
- * enumeración libre de datos privados por ID.
+ * Extrae el correo de verificación antes de consultar repositorios para evitar
+ * un oráculo de existencia (404 vs 401).
+ *
+ * IMPORTANTE: Esto NO es autenticación ni es suficiente para producción.
  */
-export function assertCustomerEmailAccess(
-  request: NextRequest,
-  ownerEmail: string
-): void {
+export function requireCustomerEmailHeaderOrQuery(request: NextRequest): string {
   const provided =
-    request.nextUrl.searchParams.get('email') ||
-    request.headers.get('x-customer-email');
+    request.headers.get('x-customer-email') ||
+    request.nextUrl.searchParams.get('email');
 
   if (!provided || !provided.trim()) {
     throw new UnauthorizedError(
-      'Se requiere verificación de correo (?email= o x-customer-email) para consultar este recurso.'
+      'Se requiere verificación de correo (x-customer-email o ?email=) para consultar este recurso.'
     );
   }
 
-  if (provided.trim().toLowerCase() !== ownerEmail.trim().toLowerCase()) {
+  return provided.trim().toLowerCase();
+}
+
+export function assertCustomerEmailMatches(
+  providedEmail: string,
+  ownerEmail: string
+): void {
+  if (providedEmail !== ownerEmail.trim().toLowerCase()) {
     throw new ForbiddenError('No tienes autorización para consultar este recurso.');
   }
 }

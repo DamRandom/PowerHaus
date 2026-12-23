@@ -1,9 +1,10 @@
 import { NextRequest } from 'next/server';
 import { getBackendServices } from '@/server/container';
 import {
-  assertCustomerEmailAccess,
+  assertCustomerEmailMatches,
   handleApiError,
   okResponse,
+  requireCustomerEmailHeaderOrQuery,
 } from '@/server/api/http';
 
 interface Context {
@@ -12,16 +13,17 @@ interface Context {
 
 /**
  * Consulta un cliente por ID.
- * LIMITACIÓN FASE 2: Requiere verificación de correo (?email= o x-customer-email)
- * como protección temporal previa a la autenticación real en Fase 3.
+ * LIMITACIÓN FASE 2: Requiere correo coincidente (x-customer-email o ?email=)
+ * verificado ANTES de revelar si el ID existe. Esto NO sustituye autenticación real.
  */
 export async function GET(request: NextRequest, context: Context) {
   try {
+    const providedEmail = requireCustomerEmailHeaderOrQuery(request);
     const { id } = await context.params;
     const { customerService } = getBackendServices();
     const customer = await customerService.getCustomerById(id);
 
-    assertCustomerEmailAccess(request, customer.email);
+    assertCustomerEmailMatches(providedEmail, customer.email);
 
     return okResponse(customer);
   } catch (error) {

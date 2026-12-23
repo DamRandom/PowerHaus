@@ -224,6 +224,9 @@ describe('CustomerService y OrderService (Reglas de Negocio y Consistencia)', ()
         save: async () => {
           throw new StorageError('Fallo simulado al persistir pedido.');
         },
+        transitionStatus: async () => {
+          throw new StorageError('Fallo simulado en transición.');
+        },
       };
 
       const orderService = new OrderService(
@@ -247,11 +250,11 @@ describe('CustomerService y OrderService (Reglas de Negocio y Consistencia)', ()
         StorageError
       );
 
-      // El inventario debe haber sido revertido exactamente al estado original
+      // El inventario debe haber liberado la reserva mediante movimiento RELEASE (delta rollback)
       const after = await inventoryRepo.findByProductId('prod-ref-520');
       assert.equal(after?.stock, before?.stock);
       assert.equal(after?.reserved, 0);
-      assert.equal(after?.movements.length, before?.movements.length);
+      assert.equal(after?.movements[after.movements.length - 1].type, 'RELEASE');
     } finally {
       await removeTempDataDir(dir);
     }

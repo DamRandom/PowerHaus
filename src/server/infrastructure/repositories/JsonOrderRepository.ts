@@ -1,5 +1,9 @@
-import { Order } from '../../domain/entities/order';
-import { OrderRepository } from '../../domain/repositories/OrderRepository';
+import { Order, OrderStatus } from '../../domain/entities/order';
+import { NotFoundError } from '../../domain/errors';
+import {
+  OrderRepository,
+  OrderTransitionResult,
+} from '../../domain/repositories/OrderRepository';
 import { JsonFileStore } from '../storage/JsonFileStore';
 
 function isOrderArray(data: unknown): data is Order[] {
@@ -59,6 +63,37 @@ export class JsonOrderRepository implements OrderRepository {
           ? orders.map((o, i) => (i === idx ? order : o))
           : [...orders, order];
       return { nextData: next, result: order };
+    });
+  }
+
+  async transitionStatus(
+    orderId: string,
+    nextStatus: OrderStatus,
+    validateTransition: (currentStatus: OrderStatus, nextStatus: OrderStatus) => void
+  ): Promise<OrderTransitionResult> {
+    return this.store.update((orders) => {
+      const idx = orders.findIndex((o) => o.id === orderId);
+      if (idx < 0) {
+        throw new NotFoundError('Pedido', orderId);
+      }
+
+      const current = orders[idx];
+      validateTransition(current.status, nextStatus);
+
+      const updated: Order = {
+        ...current,
+        status: nextStatus,
+        updatedAt: new Date().toISOString(),
+      };
+
+      const nextOrders = orders.map((o, i) => (i === idx ? updated : o));
+      return {
+        nextData: nextOrders,
+        result: {
+          previousStatus: current.status,
+          order: updated,
+        },
+      };
     });
   }
 }
