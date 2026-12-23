@@ -1,119 +1,68 @@
-# PowerHaus — Phase 1 QA Verification Report
+# PowerHaus — Phase 1 Final QA Verification Report
 
-**Date:** December 21, 2026  
-**Build Under Test:** Next.js `16.3.1` (Turbopack) production build (`npm run build` + `npm run start` on `http://localhost:3000`)  
-**Browser Engine Used:** Local Google Chrome (`--headless=new`) driven via Chrome DevTools Protocol (`Emulation.setDeviceMetricsOverride`) with visual screenshot inspection.
+**Fecha:** 22 de diciembre de 2026  
+**Build verificado:** Next.js `16.3.1` (Turbopack), producción local (`npm run build` + `npm run start` en `http://localhost:3000`)  
+**Motor de navegador:** Google Chrome headless (`--headless=new`) vía Chrome DevTools Protocol (`Emulation.setDeviceMetricsOverride`) con captura de consola y excepciones.  
+**Veredicto QA Phase 1:** **PHASE 1 APPROVED WITH LIMITATIONS**
 
 ---
 
-## 1. Build, Typecheck & Lint Results
+## 1. Resultados de Compilación, Lint, Tipos y Pruebas
 
-| Command | Exit Code | Result | Observed Output |
+| Comando | Exit Code | Resultado | Detalle observado |
 | :--- | :---: | :---: | :--- |
-| `npx tsc --noEmit` | `0` | **PASS** | Zero TypeScript errors across `src/` |
-| `npm run lint` (`eslint .`) | `0` | **PASS** | 0 errors, 0 warnings (ESLint 9 native Flat Config) |
-| `npm run build` (`next build`) | `0` | **PASS** | Compiled in 2.3s, TypeScript finished in 4.4s, 15/15 pages generated |
+| `npm test` | `0` | **PASS** | 5 suites, **18 / 18 tests aprobados**, 0 fallos (1.36 s) |
+| `npx tsc --noEmit` | `0` | **PASS** | 0 errores de TypeScript (`strict: true`) |
+| `npm run lint` (`eslint .`) | `0` | **PASS** | 0 errores, 0 advertencias (ESLint 9 Flat Config) |
+| `npm run build` | `0` | **PASS** | 23 / 23 rutas compiladas y generadas (2.2 s compile, 5.7 s TS) |
 
 ---
 
-## 2. Live Browser Viewport Matrix (25 / 25 Checks Passed)
+## 2. Matriz Live Chrome (6 Viewports × 5 Rutas = 30 Verificaciones)
 
-Executed in headless Chrome via CDP `Emulation.setDeviceMetricsOverride` across all 5 required viewports (`360px`, `390px`, `768px`, `1024px`, `1440px`) and all 5 required routes (`/`, `/products`, `/products/vento-modular-sofa`, `/contact`, `/checkout` with an active cart item).
+Rutas verificadas: `/`, `/products`, `/products/refrigeradora-french-door-520l`, `/contact`, `/checkout` (con producto activo en carrito).  
+Viewports verificados: `360 px`, `390 px`, `430 px`, `768 px`, `1024 px`, `1440 px`.
 
-| Viewport | Route | `scrollWidth` | `innerWidth` | Horizontal Overflow | Nested Interactive (`a button, button a, nav nav`) | Header Height | Status |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `360px` | `/` | `360` | `360` | `false` | `0` | `68px` | **PASS** |
-| `360px` | `/products` | `360` | `360` | `false` | `0` | `68px` | **PASS** |
-| `360px` | `/products/vento-modular-sofa` | `360` | `360` | `false` | `0` | `68px` | **PASS** |
-| `360px` | `/contact` | `360` | `360` | `false` | `0` | `68px` | **PASS** |
-| `360px` | `/checkout` | `360` | `360` | `false` | `0` | `68px` | **PASS** |
-| `390px` | `/` | `390` | `390` | `false` | `0` | `68px` | **PASS** |
-| `390px` | `/products` | `390` | `390` | `false` | `0` | `68px` | **PASS** |
-| `390px` | `/products/vento-modular-sofa` | `390` | `390` | `false` | `0` | `68px` | **PASS** |
-| `390px` | `/contact` | `390` | `390` | `false` | `0` | `68px` | **PASS** |
-| `390px` | `/checkout` | `390` | `390` | `false` | `0` | `68px` | **PASS** |
-| `768px` | `/` | `768` | `768` | `false` | `0` | `68px` | **PASS** |
-| `768px` | `/products` | `768` | `768` | `false` | `0` | `68px` | **PASS** |
-| `768px` | `/products/vento-modular-sofa` | `768` | `768` | `false` | `0` | `68px` | **PASS** |
-| `768px` | `/contact` | `768` | `768` | `false` | `0` | `68px` | **PASS** |
-| `768px` | `/checkout` | `768` | `768` | `false` | `0` | `68px` | **PASS** |
-| `1024px` | `/` | `1020` | `1024` | `false` | `0` | `90px` | **PASS** |
-| `1024px` | `/products` | `1020` | `1024` | `false` | `0` | `90px` | **PASS** |
-| `1024px` | `/products/vento-modular-sofa` | `1020` | `1024` | `false` | `0` | `90px` | **PASS** |
-| `1024px` | `/contact` | `1020` | `1024` | `false` | `0` | `90px` | **PASS** |
-| `1024px` | `/checkout` | `1020` | `1024` | `false` | `0` | `90px` | **PASS** |
-| `1440px` | `/` | `1436` | `1440` | `false` | `0` | `90px` | **PASS** |
-| `1440px` | `/products` | `1436` | `1440` | `false` | `0` | `90px` | **PASS** |
-| `1440px` | `/products/vento-modular-sofa` | `1436` | `1440` | `false` | `0` | `90px` | **PASS** |
-| `1440px` | `/contact` | `1436` | `1440` | `false` | `0` | `90px` | **PASS** |
-| `1440px` | `/checkout` | `1436` | `1440` | `false` | `0` | `90px` | **PASS** |
+| Viewport | Rutas verificadas | Overflow horizontal | Elementos interactivos anidados | `<h1>` por ruta | `<html lang>` | Columnas `.product-grid` (`/` y `/products`) | Estado |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `360 px` | 5 / 5 | `0` fallos (`360/360`) | `0` | `1` en todas | `es-PE` | **2** | **PASS** |
+| `390 px` | 5 / 5 | `0` fallos (`390/390`) | `0` | `1` en todas | `es-PE` | **2** | **PASS** |
+| `430 px` | 5 / 5 | `0` fallos (`430/430`) | `0` | `1` en todas | `es-PE` | **2** | **PASS** |
+| `768 px` | 5 / 5 | `0` fallos (`768/768`) | `0` | `1` en todas | `es-PE` | **3** | **PASS** |
+| `1024 px` | 5 / 5 | `0` fallos (`1020/1024`) | `0` | `1` en todas | `es-PE` | **3** | **PASS** |
+| `1440 px` | 5 / 5 | `0` fallos (`1436/1440`) | `0` | `1` en todas | `es-PE` | **4** | **PASS** |
 
-*Defect caught and fixed during live QA:* Initial `360px` run detected a 13px width expansion (`373px`) on `/products/vento-modular-sofa` and `/checkout` caused by desktop `.btn { padding: 1rem 2.5rem; white-space: nowrap }` on long CTA labels. Adding a mobile `.btn` override in `globals.css` resolved this completely (`360px / 360px` on re-run).
+- **Errores/warnings en consola (`Runtime.consoleAPICalled`):** `0` (`[]`) — sin errores de hidratación ni warnings relevantes.
+- **Excepciones no capturadas (`Runtime.exceptionThrown`):** `0` (`[]`).
 
 ---
 
-## 3. Visual Inspection Findings (Rendered Screenshots)
+## 3. Verificación Funcional y No-Regresión (Live Chrome)
 
-Visually inspected captured PNGs for `360px` (Homepage, Mobile Menu Open, Footer, PDP, Checkout), `390px`, `768px`, `1024px`, and `1440px`:
-- **Header (`360px`, `768px`, `1024px`):** Clean `68px` mobile / `90px` desktop height; translucent alabaster surface prevents hero text from showing behind the header; balanced `PowerHaus` wordmark + `BOLSA` + `MENÚ` controls.
-- **Featured Collection (`360px`, `768px`):** Reduced gap after `EXPLORAR CATÁLOGO`; balanced `01 // DESTACADOS` → `Colección Principal` → `VER TODO EL CATÁLOGO` stack; large product photography preserved; badge displays `EXCLUSIVO`.
-- **Philosophy Section (`360px`):** Numbered principles (`01`, `02`, `03`) render as aligned single-column rows with subtle horizontal dividers and compact vertical height.
-- **Footer (`360px`):** `01 // COLECCIONES`, `02 // ATENCIÓN AL CLIENTE`, and grouped copyright/legal notice fit cleanly with cohesive editorial spacing and no clipping or awkward wrapping.
-- **Product Detail (`360px`):** Full-bleed product image stacks cleanly above `← VOLVER AL CATÁLOGO`, `S/ 5,490.00` (with `S/ 6,290.00` struck through), description, and structured specs.
-- **Checkout (`360px`):** Single-column form with visible labels, readable placeholders, and zero card inputs.
-
----
-
-## 4. Interactive Functional Verification (Live Chrome)
-
-| Interactive Test | Result | Observed Behavior |
+| Flujo / Requisito | Resultado | Resultado observado |
 | :--- | :---: | :--- |
-| Add product to bag from PDP | **PASS** | `CartDrawer` (`role="dialog"`) opened immediately (`drawerOpen: true`) |
-| Press `Escape` key with `CartDrawer` open | **PASS** | Drawer closed (`drawerClosedByEsc: true`) |
-| Open mobile navigation menu at `360px` | **PASS** | `mobile-navigation-drawer` rendered cleanly with primary and support links (`mobileNavVisible: true`) |
-| Checkout card input absence check | **PASS** | `0` card/CVC inputs in DOM (`cardInputs: 0`) |
-| Submit empty Checkout form | **PASS** | Blocked submission (`checkoutFalselyConfirmed: false`), rendered `7` `role="alert"` field errors |
-| Submit empty Contact form | **PASS** | Blocked submission without page reload, rendered `3` `role="alert"` field errors |
+| PDP (`/products/refrigeradora-french-door-520l`) | **PASS** | Muestra `S/`, dimensiones (`83.5 ancho`), eficiencia (`A++`), SKU (`PH-RF-520`) y garantía (`24 meses`) |
+| Añadir al carrito desde PDP → `CartDrawer` | **PASS** | `CartDrawer` (`role="dialog"`) se abre con el producto en `PEN` |
+| Reconstrucción URL en `/products?brand=nordic-pro&sort=price-asc` | **PASS** | `2` productos en orden ascendente y selector `catalog-sort` sincronizado en `price-asc` |
+| Drawer móvil de filtros (`/products`) | **PASS** | Abre (`filterDrawerOpen: true`), cierra con `Escape` (`filterDrawerClosed: true`) y aplica trampa de foco `Tab` |
+| Estado sin resultados (`/products?search=no-existe-xyz`) | **PASS** | Muestra mensaje claro y botón «Restablecer filtros» |
+| Checkout validación vacía y ausencia de campos de tarjeta | **PASS** | `0` inputs de tarjeta/CVC; envío vacío bloqueado con `7` alertas `role="alert"` |
+| Contacto validación vacía | **PASS** | Envío vacío bloqueado sin recarga con `3` alertas `role="alert"` |
+| Homepage 6 más vendidos (`salesCount`) | **PASS** | Renderiza los 6 productos activos ordenados por `salesCount` desc sin exponer el número de ventas |
+| SEO (`/robots.txt` y `/sitemap.xml`) | **PASS** | `Disallow: /checkout` presente; `sitemap.xml` con `12` URLs (`6` estáticas + `6` productos activos) |
+| Escaneo de copy residual (mobiliario / inglés) | **PASS** | `0` coincidencias en `src/app`, `src/components`, `src/lib`, `src/config` |
 
 ---
 
-## 5. Live HTTP / SSR & SEO Verification
+## 4. Defectos Detectados y Corregidos en Esta Auditoría Final
 
-| Route | HTTP | `<html lang>` | `<title>` | Canonical | Status |
-| :--- | :---: | :---: | :--- | :--- | :---: |
-| `/` | `200` | `es-PE` | `PowerHaus \| Mobiliario Contemporáneo` | `http://localhost:3000` | **PASS** |
-| `/products` | `200` | `es-PE` | `Catálogo \| PowerHaus` | `http://localhost:3000/products` | **PASS** |
-| `/products?category=Mesas` | `200` | `es-PE` | `Catálogo \| PowerHaus` | `http://localhost:3000/products` | **PASS** |
-| `/products/vento-modular-sofa` | `200` | `es-PE` | `Sofá Modular Vento \| Diseño y Confort \| PowerHaus` | `http://localhost:3000/products/vento-modular-sofa` | **PASS** |
-| `/products/mesa-roble-macizo` | `200` | `es-PE` | `Mesa de Centro de Roble Macizo \| PowerHaus` | `http://localhost:3000/products/mesa-roble-macizo` | **PASS** |
-| `/products/lampara-arco-lumina` | `200` | `es-PE` | `Lámpara de Pie Arco Lumina \| PowerHaus` | `http://localhost:3000/products/lampara-arco-lumina` | **PASS** |
-| `/checkout` | `200` | `es-PE` | `Checkout \| PowerHaus` | *(noindex/nofollow)* | **PASS** |
-| `/contact` | `200` | `es-PE` | `Contacto \| PowerHaus` | `http://localhost:3000/contact` | **PASS** |
-| `/shipping` | `200` | `es-PE` | `Envíos y Entregas \| PowerHaus` | `http://localhost:3000/shipping` | **PASS** |
-| `/returns` | `200` | `es-PE` | `Cambios y Devoluciones \| PowerHaus` | `http://localhost:3000/returns` | **PASS** |
-| `/warranty` | `200` | `es-PE` | `Garantía \| PowerHaus` | `http://localhost:3000/warranty` | **PASS** |
-| `/robots.txt` | `200` | N/A | `Allow: /`, `Disallow: /checkout`, `Sitemap` present | N/A | **PASS** |
-| `/sitemap.xml` | `200` | N/A | 9 `<loc>` URLs (6 static + 3 products) | N/A | **PASS** |
+1. **Trampa de foco faltante en el drawer móvil de filtros (`ProductsClient.tsx`):** Corregido añadiendo ciclo `Tab` / `Shift+Tab` dentro de `#catalog-filter-drawer`, igualando el comportamiento accesible de `CartDrawer`.
 
 ---
 
-## 6. Accessibility Verification Status (Implemented & Code-Reviewed)
+## 5. Limitaciones Conocidas (No Bloqueantes para Phase 1)
 
-| Check Area | Verification Method | Status |
-| :--- | :--- | :---: |
-| Zero nested interactive elements (`a button`, `button a`, `nav nav`) | Live Chrome DOM query across 25 viewport×route pairs | **PASS (`0` found)** |
-| Document language (`lang="es-PE"`) & skip link (`#main-content`) | Live SSR HTML inspection | **PASS** |
-| `CartDrawer` `Escape` dismissal | Live Chrome keyboard dispatch | **PASS** |
-| Visible form labels, `aria-invalid`, `role="alert"` error messages | Live Chrome form submission + Code review | **PASS** |
-| Contrast tokens, `:focus-visible`, `prefers-reduced-motion`, Tab focus trap | Code review | **Implemented & Code-Reviewed** |
-
-*(Note: Manual screen-reader testing with NVDA/VoiceOver and formal third-party WCAG certification have not been performed.)*
-
----
-
-## 7. Outstanding Limitations (Non-Blocking for Phase 1)
-
-1. **Product Image Originals:** The 3 local product JPEGs (`748 KB`–`989 KB`) are optimized at runtime by `next/image`, but cloud/CDN WebP/AVIF media storage is recommended in Phase 2.
-2. **Offline Build Dependency on Google Fonts:** `next/font/google` fetches `Outfit` and `Geist Mono` at build time (requires internet access during `npm run build`).
-3. **Commercial Placeholders:** Real Peruvian business details, production domain (`NEXT_PUBLIC_SITE_URL`), shipping rates, legal pages, and INDECOPI Libro de Reclamaciones remain placeholders for later phases.
-4. **Online Dependency Vulnerability Audit:** An online `npm audit` against the npm registry was not run in this phase and should be added to CI.
+1. Imágenes actuales de electrodomésticos son SVG de muestra (pendiente fotografía comercial real).
+2. Datos comerciales de contacto, dominio productivo (`NEXT_PUBLIC_SITE_URL`), redes sociales y políticas legales/INDECOPI permanecen como placeholders controlados.
+3. No se ha ejecutado auditoría manual con lectores de pantalla (NVDA/VoiceOver) ni `npm audit` online en CI.
+4. Hallazgos de concurrencia del backend JSON de Phase 2 están documentados por separado en [POWERHOUSE_PHASE_2_TECHNICAL_REVIEW.md](file:///d:/AI/Projects/PowerHaus/powerhaus/POWERHOUSE_PHASE_2_TECHNICAL_REVIEW.md) y no pertenecen al alcance de Phase 1.

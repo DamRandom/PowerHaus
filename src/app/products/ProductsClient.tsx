@@ -67,10 +67,11 @@ export default function ProductsClient({
   // Estado del drawer móvil de filtros
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [draftFilters, setDraftFilters] = useState<CatalogQueryState>(query);
+  const filterDrawerRef = useRef<HTMLElement>(null);
   const filterTriggerRef = useRef<HTMLButtonElement>(null);
   const drawerCloseRef = useRef<HTMLButtonElement>(null);
 
-  // Accesibilidad del drawer móvil: Escape, bloqueo de scroll y foco
+  // Accesibilidad del drawer móvil: Escape, trampa de foco, bloqueo de scroll y restauración de foco
   useEffect(() => {
     if (!drawerOpen) return;
 
@@ -82,6 +83,24 @@ export default function ProductsClient({
       if (e.key === 'Escape') {
         setDrawerOpen(false);
         filterTriggerRef.current?.focus();
+        return;
+      }
+      if (e.key === 'Tab' && filterDrawerRef.current) {
+        const focusable = Array.from(
+          filterDrawerRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -477,6 +496,7 @@ export default function ProductsClient({
             aria-hidden="true"
           />
           <aside
+            ref={filterDrawerRef}
             id="catalog-filter-drawer"
             role="dialog"
             aria-modal="true"
